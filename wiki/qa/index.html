@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f5ecda" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#211a14" media="(prefers-color-scheme: dark)">
+<title>Bite of Legend: playtest checklist</title><link rel="icon" href="../../icon.png"><link rel="apple-touch-icon" href="../../icon.png">
+<style>@font-face{font-family:Print;src:url(../../fonts/BookPrint.ttf);font-display:swap;unicode-range:U+0-2F,U+3A-FFFF}@font-face{font-family:Read;src:url(../../fonts/BookRead.ttf);font-display:swap}:root{color-scheme:light dark;--paper:#f5ecda;--ink:#2a2019;--soft:#655444;--line:#d9c9ac;--yes:#2b7341;--maybe:#8c5806;--no:#a33a28;--on:#fffaf0;--red:#96331f}
+@media(prefers-color-scheme:dark){:root{--paper:#211a14;--ink:#f1e6d2;--soft:#c5b39a;--line:#4a3c2f;--yes:#6cbd84;--maybe:#e0a742;--no:#e88a74;--on:#1a130d;--red:#e59a7d}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.45 Read,Georgia,serif;overflow-x:clip;--side:max(16px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:Print,Read,Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+[hidden]{display:none!important}
+button,select{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button{background:none;border:0;padding:0}
+button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible,.chip:focus-within{outline:3px solid var(--maybe);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:20px;padding:6px var(--side) 0;max-width:1500px;margin:0 auto}
+.home{display:inline-flex;align-items:baseline;gap:8px;min-height:44px;padding-top:10px;font:23px/1.05 Print,Read,Georgia,serif;color:var(--ink);text-decoration:none;white-space:nowrap}
+.home small{font:16px/1 Read,Georgia,serif;color:var(--soft)}
+.top nav{display:flex;flex:1 0 auto;justify-content:space-between;column-gap:8px;max-width:calc(100% + 2*var(--side));overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--side));padding:0 var(--side)}.top nav::-webkit-scrollbar{display:none}
+.top nav a{display:inline-flex;flex:none;font-size:17px;align-items:center;min-height:44px;color:var(--soft);text-decoration:none;white-space:nowrap}
+.top nav a[aria-current]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--red)}
+main{max-width:1500px;margin:0 auto;padding:0 var(--side)}
+h1{font-size:clamp(36px,7vw,54px);margin-top:6px}
+
+.filters{display:flex;gap:4px;font-size:17px;margin:10px calc(-1*var(--side)) 0;padding:3px var(--side);overflow-x:auto;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}
+.chip{position:relative;display:inline-flex;align-items:center;flex:none;min-height:44px;padding:0 9px 0 11px;border:1.5px solid var(--line);border-radius:22px;white-space:nowrap}
+label.chip::after{content:"";width:7px;height:7px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 2px 0 7px}
+.chip select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:17px;color:#2a2019;background:#fffaf0}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}label.chip.on::after{border-color:var(--paper)}
+#sort span{display:none}#sort{gap:8px}#sort svg{transition:transform .2s}#sort.up svg{transform:scaleY(-1)}
+.mine{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 14px;margin-top:8px;color:var(--soft)}
+.copy{min-height:44px;padding:0 18px;border-radius:22px;background:var(--yes);color:var(--on)}
+
+#grid h2{font-size:27px;margin:22px 0 10px}#grid h2 small{font:16px/1.3 Read,Georgia,serif;color:var(--soft);margin-left:10px;white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+.card{display:block;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.card img,.card .none{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:5px;background:#f5ecda}
+.none{display:grid!important;place-items:center;border:1.5px dashed var(--line);background:none!important;color:var(--soft);font:26px/1 Print,Read,Georgia,serif}
+.card p{display:flex;align-items:baseline;justify-content:space-between;margin:5px 0 0;line-height:1.1}
+.num{font:22px/1 Print,Read,Georgia,serif;color:var(--red)}
+.card b{display:block;font:400 21px/1.08 Print,Read,Georgia,serif;margin-top:1px;overflow-wrap:break-word}
+.said{font-size:16px}.said.y{color:var(--yes)}.said.m{color:var(--maybe)}.said.n{color:var(--no)}
+.tag{display:block;font-size:16px;line-height:1.2;color:var(--soft);margin-top:2px}.tag.now{color:var(--red)}
+.empty{padding:40px 0;color:var(--soft)}
+#end{padding:44px 0 calc(30px + env(safe-area-inset-bottom,0px));max-width:760px}#end p{margin:6px 0 0;color:var(--soft)}
+textarea{width:100%;min-height:104px;margin-top:12px;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:transparent;color:inherit;font:inherit}
+
+#one{touch-action:pan-y;overflow-x:clip}
+.walk{display:flex;align-items:center;gap:4px;margin:0 -8px 2px}.walk button{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:44px;min-height:44px}
+#back{padding-right:10px}#where{flex:1;text-align:right;color:var(--soft);padding-right:6px}.walk button:disabled{opacity:.25}
+.pic{margin:0 calc(-1*var(--side))}
+.pic img{display:block;width:100%;height:auto;background:#f5ecda center/cover no-repeat}
+.pic .none{aspect-ratio:4/3;margin:0 var(--side);font-size:34px;border-radius:6px}
+#art{padding-bottom:18px}
+#art h1{font-size:clamp(33px,8.6vw,46px);margin-top:12px}#art h1 .num{font-size:1em;margin-right:.28em}
+.meta{margin:5px 0 0;color:var(--soft);font-size:17px}.meta b{font-weight:400;color:var(--red)}
+.line{font-size:21px;line-height:1.35;margin:10px 0 0}
+dl{margin:14px 0 0;display:grid;gap:12px}dt{color:var(--soft);font-size:17px}dd{margin:1px 0 0}dd a{color:inherit;overflow-wrap:anywhere;display:inline-block;padding:9px 0}
+.ask{position:sticky;bottom:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px 0 calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--paper) 10px)}
+.ask button{min-height:52px;border-radius:26px;border:2px solid var(--c);color:var(--c);font-size:19px;background:var(--paper)}
+.ask .y{--c:var(--yes)}.ask .m{--c:var(--maybe)}.ask .n{--c:var(--no)}
+.ask button[aria-pressed=true]{background:var(--c);color:var(--on)}
+.in-r{animation:inr .22s ease-out}.in-l{animation:inl .22s ease-out}@keyframes inr{from{transform:translateX(60px);opacity:0}}@keyframes inl{from{transform:translateX(-60px);opacity:0}}
+
+@media(min-width:640px){.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 16px}#sort span{display:inline}.filters{gap:8px;font-size:18px}.chip{padding:0 15px}}
+@media(min-width:1000px){.cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 20px}}
+@media(min-width:1360px){.cards{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:640px) and (max-height:520px){h1{font-size:32px;margin-top:0}.top{padding-top:0}#list h1{display:none}.read h1{font-size:36px;margin-top:10px}.read h2{font-size:29px;margin-top:30px}}
+@media(min-width:640px){
+#one{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(300px,1fr);grid-template-rows:auto 1fr auto;column-gap:24px;align-items:start}
+.pic{grid-row:1/4;margin:0;position:sticky;top:8px}.pic img{border-radius:6px;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);width:auto;max-width:100%;margin:0 auto}.pic .none{margin:0}
+.walk,#art,.ask{grid-column:2}#art h1{font-size:clamp(30px,3.6vw,46px);margin-top:4px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.new{display:flex;align-items:center;column-gap:15px;margin:4px calc(-1*var(--side)) 0;padding:0 var(--side);color:var(--soft);white-space:nowrap;overflow-x:auto;scrollbar-width:none}.new::-webkit-scrollbar{display:none}.new>*{flex:none}.new i{display:none;font-style:normal}.new a{display:inline-flex;align-items:center;min-height:44px;color:var(--red)}
+.read{padding-bottom:20px}.read>p{max-width:36em;margin:10px 0 0}.read h2{font-size:clamp(29px,3.4vw,38px);margin:40px 0 0}.read>.line{margin-top:10px}
+.read .pic{position:static}.item{padding:22px 0 26px;border-bottom:1px solid var(--line)}.item .pic img,.more img{display:block;width:100%;height:auto}.more{margin:14px calc(-1*var(--side)) 0}
+.item :is(h2,h3){font-size:clamp(29px,7.4vw,38px);margin:12px 0 0}.item :is(h2,h3) .num{font-size:1em;margin-right:.28em}.item p{margin:8px 0 0}.item em{color:var(--red);font-style:normal}
+.item .ask{position:static;padding:16px 0 0;background:none}
+.item.plain{display:block}.item.plain .tell{max-width:40em}
+.more .cap{margin:0;padding:5px var(--side) 0;color:var(--soft);font-size:17px;line-height:1.3}@media(min-width:640px){.more .cap{padding-inline:0}}
+.shots{display:grid;gap:18px;margin:16px calc(-1*var(--side)) 0}.shots figure{margin:0}.shots img{display:block;width:100%;height:auto}figcaption{padding:5px var(--side) 0;color:var(--soft);font-size:17px}
+@media(min-width:640px){.item{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);column-gap:26px;grid-template-rows:auto auto 1fr;align-content:start}.item .pic{grid-column:1;grid-row:1/4;margin:0}.item .tell{grid-column:2;grid-row:1}.item :is(h2,h3){margin-top:0;font-size:clamp(28px,3.4vw,40px)}.item .ask{grid-column:2;grid-row:2;align-self:start}.more{grid-column:1;margin:16px 0 0}.item .pic img,.more img,.shots img{border-radius:6px}
+.shots{grid-template-columns:repeat(2,minmax(0,1fr));margin-inline:0}.shots figcaption{padding-inline:0}}
+@media(min-width:1000px){.shots:has(figure:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}}
+.map{position:relative;margin:16px calc(-1*var(--side)) 0;overflow:hidden}.map img{display:block;width:100%;height:auto}.map canvas{position:absolute;inset:0;width:100%;height:100%}
+.map b{position:absolute;transform:translate(-50%,-50%);font:400 17px/1 Print,Read,Georgia,serif;color:#2a1c12;background:#fbf4e4e0;padding:3px 7px 4px;border-radius:5px;white-space:nowrap}.map .us{background:#96331f;color:#fffaf0;font-size:20px;padding:5px 9px 6px}
+@media(min-width:640px){.map{margin-inline:0;border-radius:6px;max-width:900px}.map b{font-size:21px}.map .us{font-size:25px}}
+@media(min-width:640px) and (max-height:520px){.map{max-width:none}}
+
+/* New models */
+video{display:block;width:100%;height:auto;background:#d9c9ac}.scenes{display:flex;column-gap:18px;overflow-x:auto;scrollbar-width:none;padding:0 var(--side);position:relative}.scenes::-webkit-scrollbar{display:none}.scenes button{flex:none;min-height:44px;color:var(--soft);white-space:nowrap}.scenes [aria-current]{color:var(--red)}
+.next{color:var(--soft);padding-top:22px}.line a,.read>p a,.tell p a,.tell dd a{color:var(--red);text-underline-offset:3px;padding:13px 3px;margin:0 -3px}
+@media(min-width:640px){.item .pic img,.item .more img{width:min(100%,calc((100dvh - 16px)*var(--r,9)));max-height:none;margin:0}video{border-radius:6px}.scenes{flex-wrap:wrap;padding:4px 0 0}}
+
+.set{padding-top:16px;margin-top:22px;border-top:1px solid var(--line)}.set+.set{margin-top:44px}.set>h2{font-size:clamp(33px,8.4vw,46px);margin:14px 0 0}.read .set>.line{max-width:36em;margin-top:6px}.set>h3{font-size:28px;margin:26px 0 8px}.item:last-child{border-bottom:0}
+.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px;margin-top:16px;align-items:start}.pairs.slim{grid-template-columns:repeat(3,minmax(0,1fr))}.pairs+p{margin:22px 0 0}.pairs .near{text-align:left}.pairs img{aspect-ratio:var(--a,1);object-fit:cover;border-radius:6px}.pairs img+img{margin-top:4px}.pairs span,.tiles span{display:block;padding:5px 0 0;color:var(--ink);font-size:18px;line-height:1.15}
+.three{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px;margin-top:12px}.three>:nth-child(3),.three>.wide{grid-column:1/-1}.three .near{text-align:left}.three img{border-radius:6px}.three span{display:block;padding:5px 0 0;color:var(--ink);font-size:16px;line-height:1.15}.item.steps h3{margin-top:0}
+@media(min-width:640px){.item.steps{grid-template-columns:minmax(0,1fr) minmax(280px,350px);grid-template-rows:auto auto;align-items:end}.item.steps .tell{grid-column:1;grid-row:1}.item.steps .ask{grid-column:2;grid-row:1;padding:0;align-self:end}.three{grid-column:1/-1;grid-row:2;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}.three>:nth-child(3){grid-column:auto}.three span{font-size:18px}}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px}.tiles .near{display:flex;flex-direction:column;text-align:center;align-items:center}
+.near{display:block;width:100%;cursor:zoom-in;-webkit-tap-highlight-color:transparent}.near img{display:block;width:100%;height:auto;background:#f5ecda}.tiles img{border-radius:6px}.all{margin:14px calc(-1*var(--side)) 0}.all img{display:block;width:100%;height:auto}
+dialog.close{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:0;background:var(--paper);color:var(--ink);overflow:hidden}dialog.close[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+.strip{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.strip::-webkit-scrollbar{display:none}
+.strip figure{flex:none;width:100%;margin:0;scroll-snap-align:center;scroll-snap-stop:always;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;padding-top:env(safe-area-inset-top,0px)}.strip img{width:100%;height:100%;object-fit:contain}.strip .two{grid-template-rows:minmax(0,1fr) minmax(0,1fr) auto}.two div{display:grid;grid-template-rows:auto minmax(0,1fr);width:100%;min-height:0}.strip .two img{object-position:top}.two b{font:18px/1.2 Read,Georgia,serif;color:var(--soft);padding:4px var(--side) 2px}
+@media(orientation:landscape){.strip .two{grid-template:minmax(0,1fr) auto/1fr 1fr;gap:0 8px}.two figcaption{grid-column:1/-1}}
+.strip figcaption{font:26px/1.1 Print,Read,Georgia,serif;color:var(--ink);padding:8px var(--side) 4px;text-align:center}
+.close p{display:flex;justify-content:center;gap:10px;margin:0;padding:6px var(--side) calc(12px + env(safe-area-inset-bottom,0px))}.close p button{display:inline-flex;align-items:center;justify-content:center;min-width:64px;min-height:48px}.close p button:disabled{opacity:.25}.close .shut{padding:0 26px;border:1.5px solid var(--line);border-radius:24px}
+@media(min-width:640px){.tiles{grid-template-columns:repeat(5,minmax(0,1fr));gap:20px 14px}.pairs{grid-template-columns:repeat(5,minmax(0,1fr))}.pairs.slim{grid-template-columns:repeat(6,minmax(0,1fr))}.all{margin-inline:0}.all img{border-radius:6px;width:min(100%,calc((100dvh - 60px)*1.62))}}
+@media(min-width:1000px){.tiles{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media(min-width:640px) and (max-height:520px){.strip figcaption{font-size:22px;padding:2px 0}.close p{padding-block:2px calc(4px + env(safe-area-inset-bottom,0px))}}
+
+/* How it works: the list of its pages, and one page */
+.toc{display:grid;margin-top:14px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:34px minmax(0,1fr);align-content:start;padding:14px 0 16px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.row>*{grid-column:2}.row .num{grid-column:1;grid-row:1;font-size:25px;line-height:1.1}.row b{font:400 26px/1.1 Print,Read,Georgia,serif}.row span:not(.num){margin-top:5px;line-height:1.35}.row small{font-size:16px;color:var(--soft);margin-top:5px;line-height:1.3}.row .now{color:var(--red)}
+.off b,.off .num{color:var(--soft)}
+.leaf article{max-width:36em}.leaf .side{display:none}
+.leaf p{margin:14px 0 0}.leaf .line{margin-top:10px}.leaf .meta{margin-top:8px}.leaf h3{font-size:24px;margin-top:26px}
+.changed{padding:9px 0 9px 13px;border-left:3px solid var(--red);line-height:1.35}.changed b{font-weight:400;color:var(--red)}
+.leaf p b,.leaf li b,.leaf td b{font-family:Print,Read,Georgia,serif;font-weight:400;font-size:1.09em}.leaf .changed b{font:inherit}.leaf em{font-style:normal;color:var(--red)}
+.leaf p a,.leaf li a,.leaf td a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px;padding:13px 3px;margin:0 -3px}
+figure{margin:18px calc(-1*var(--side)) 0}figure img{display:block;width:100%;height:auto}.leaf figcaption{line-height:1.3}
+.draw{margin-top:14px;padding:0 3px}.draw svg{display:block;width:100%;height:auto;margin:0 auto}
+table{width:100%;border-collapse:collapse;margin:16px 0 0;line-height:1.3;font-variant-numeric:lining-nums tabular-nums}
+th{font-weight:400;font-size:16px;color:var(--soft);text-align:left;vertical-align:bottom}td{vertical-align:top}
+td,th{padding:8px 12px 8px 0;border-bottom:1px solid var(--line)}td:last-child,th:last-child{padding-right:0}
+:is(td,th).n{text-align:right}td.n,.s{white-space:nowrap}td.d{color:var(--red);font-size:19px;padding-right:14px}
+@media(max-width:389px){.s{white-space:normal}td,th{padding-right:7px}}
+.leaf ul,.leaf ol{margin:12px 0 0;padding:0 0 0 20px}.leaf li{margin:0 0 9px;padding-left:3px}.leaf li::marker{color:var(--red)}
+blockquote{margin:18px 0 0;padding:0 0 0 .62em}blockquote p{font:23px/1.22 Print,Read,Georgia,serif;text-indent:-.42em}.leaf blockquote p{margin:0 0 10px}blockquote+blockquote{margin-top:12px}
+.soon{margin-top:40px;padding:16px 16px 9px;border:1.5px dashed var(--line);border-radius:10px}.read .soon h2{margin:0;font-size:27px}
+:is(p,nav).on{margin-top:26px;border-top:1px solid var(--line)}
+.go{display:grid;grid-template-columns:minmax(0,1fr) 26px;align-items:center;padding:12px 0 14px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.go small{font-size:16px;color:var(--soft)}.go b{grid-column:1;font:400 27px/1.1 Print,Read,Georgia,serif}.go .num{font-size:1em;margin-right:.35em}.go svg{grid-column:2;grid-row:1/3;width:26px;height:26px;fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.all{display:inline-flex;align-items:center;min-height:48px;color:var(--soft)}
+@media(min-width:640px){.toc{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:34px}figure{margin-inline:0}figure img{border-radius:6px}.leaf figcaption{padding-inline:0}.leaf .draw{float:right;width:min(420px,50%);margin:6px 0 14px 30px;padding:0}.leaf article{max-width:46em}.leaf .line,.leaf article>p{max-width:36em}.t,.soon,blockquote,.leaf ul{display:flow-root}.leaf .on,.long,.clear{clear:both}}
+@media(min-width:1000px){.leaf{display:grid;grid-template-columns:230px minmax(0,46em);column-gap:64px;align-items:start}.leaf .side{display:grid;position:sticky;top:10px;margin-top:14px;border-top:1px solid var(--line)}
+.side a{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--soft);text-decoration:none;border-bottom:1px solid var(--line)}.side a[aria-current]{color:var(--ink)}.side .num{font-size:20px;min-width:22px}}
+
+/* Versions of the game */
+.lead{display:grid;gap:14px;justify-items:start}
+.act{margin:14px 0 0!important}.play{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:23px;border:2px solid var(--yes);color:var(--yes);text-decoration:none}.play.big{background:var(--yes);color:var(--on);font-size:20px;min-height:52px;border-radius:26px}
+.ver{padding:26px 0 24px;border-bottom:1px solid var(--line)}.ver h2{margin:0!important}.ver .line{font-size:21px;margin-top:9px}.ver .meta{margin-top:6px}.ver ul{margin:12px 0 0;padding:0 0 0 20px;max-width:36em}.ver li{margin:0 0 8px;padding-left:3px}.ver li::marker{color:var(--red)}.shot{margin:14px calc(-1*var(--side)) 0}.shot img{display:block;width:100%;height:auto}
+@media(max-width:639px){.top nav a{font-size:16px}}
+@media(min-width:640px){.new i{display:inline}.top nav{flex:none;column-gap:20px}.lead{grid-template-columns:minmax(0,34em) auto;align-items:center;justify-content:space-between;gap:30px}.ver{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);column-gap:40px}.ver .tell{display:contents}.ver .tell>*{grid-column:1}.ver .what{grid-column:2;grid-row:1/9}.ver .what ul{margin-top:4px}.ver .shot{margin:0 0 14px}.ver .shot img{border-radius:6px}.ver .act{align-self:start}}
+
+/* Plans: the list of them, and a thing with many pictures beside its text */
+.plans{display:grid;gap:26px;margin-top:18px}.plans a{display:grid;align-content:start;color:var(--ink);text-decoration:none;-webkit-tap-highlight-color:transparent}.plans img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:6px;background:#f5ecda}
+.plans b{font:400 29px/1.08 Print,Read,Georgia,serif;margin-top:9px}.plans span{margin-top:3px;line-height:1.35}.plans small{font-size:16px;color:var(--soft);margin-top:4px}.plans i{font-style:normal;color:var(--red)}
+.beside{display:flex;flex-direction:column}.beside .left{display:contents}.beside figure{margin:0 calc(-1*var(--side))}.beside .pic{order:1}.beside .tell{order:2}.beside .ask{order:3}.beside .more{order:4;margin-top:20px}.beside h3{margin-top:14px}
+.read ol{margin:14px 0 0;padding:0 0 0 1.35em}.read ol li{margin:0 0 9px;padding-left:4px}.read ol li::marker{font:22px/1 Print,Read,Georgia,serif;color:var(--red)}.read b{font-family:Print,Read,Georgia,serif;font-weight:400;font-size:1.09em}.read .meta b{font:inherit}.read>dl{max-width:36em}
+.three figure{margin:0}.three figure img{border-radius:6px}.three figcaption{padding:5px 0 0;font-size:16px;line-height:1.2}
+@media(min-width:640px){.plans{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 24px}.beside{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:26px;align-items:start}.beside .left{display:block;grid-column:1;grid-row:1/3}.beside .tell{grid-column:2;grid-row:1}.beside .ask{grid-column:2;grid-row:2}.beside figure{margin:0}.beside .more{margin-top:20px}.beside h3{margin-top:0}.beside figcaption{padding-inline:0}.beside figure img{border-radius:6px;width:min(100%,calc((100dvh - 16px)*var(--r,9)))}.three figcaption{font-size:18px}}
+@media(min-width:1000px){.plans{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.door i{justify-self:start;display:inline-flex;align-items:center;min-height:52px;margin-top:12px;padding:0 30px;border-radius:26px;background:var(--yes);color:var(--on);font-size:20px}.plans.doors{gap:36px}
+@media(min-width:640px){.plans.doors{gap:34px 24px}}
+
+/* The wiki: small pictures with a name, one thing on a page, one day as a ring */
+.crumb{margin:8px 0 0!important;display:flex;gap:16px}.crumb a{display:inline-flex;align-items:center;min-height:44px;color:var(--soft);text-decoration:none}.crumb a+a::before{content:"";width:7px;height:7px;border:solid var(--line);border-width:2px 2px 0 0;transform:rotate(45deg);margin-right:13px}.crumb+h1,.crumb+article h1{margin-top:0}
+.read h2 small,.read h3 small{font:17px/1.2 Read,Georgia,serif;color:var(--soft);margin-left:6px}.wide>h3{font-size:25px;margin-top:28px}.wide>h2 a{color:inherit;text-decoration-color:var(--red);text-decoration-thickness:1px;text-underline-offset:6px;display:inline-block;min-height:44px;padding-top:6px}
+.bits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 10px;margin-top:14px}.bit{display:block;color:var(--ink);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.bit img,.blank{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;border-radius:8px;background:#f5ecda}.bit>img:is([src*="art/site-"],[src*="art/pics-"]){object-fit:cover}.bit b,.read .bit b{display:block;font:400 19px/1.1 Print,Read,Georgia,serif;margin-top:6px;overflow-wrap:break-word;hyphens:auto}.bit small{display:block;font-size:16px;line-height:1.25;color:var(--soft);margin-top:2px}
+.blank{display:grid;place-items:center;border:1.5px dashed var(--line);background:none;color:var(--soft);font:40px/1 Print,Read,Georgia,serif}.bit.soon{margin:0;padding:0;border:0}.bit.soon img{opacity:.55}.bits.large{grid-template-columns:repeat(2,minmax(0,1fr))}.bits.large b{font-size:22px}.bits.large img{aspect-ratio:4/3}
+.facts{gap:0;margin-top:18px;border-top:1px solid var(--line)}.facts div{display:grid;grid-template-columns:9.2em minmax(0,1fr);gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line)}.facts dt{line-height:1.25}.facts dd{margin:0;line-height:1.35}.facts dd a,.wide li a,.wide>p a,.top2 li a,.thing article>p a,.crumb+h1+.line a{display:inline;color:inherit;text-decoration-color:var(--red);text-underline-offset:3px;padding:9px 2px;margin:0 -2px}
+.seal{display:inline-block;width:26px;height:26px;vertical-align:-6px;border-radius:50%;background:#f5ecda}.beads{white-space:nowrap;margin-left:4px}.beads .seal{margin-right:2px}td .seal{margin-right:9px}td a:has(.seal){display:inline-flex;align-items:center}tr:has(a .seal) td{vertical-align:middle}.wide .meta a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px;padding:9px 2px}td a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px;padding:9px 0}.grid :is(td,th){padding-left:2px;padding-right:2px}
+.hero{margin:14px 0 0}.hero img{display:block;width:100%;height:auto;max-height:62vh;object-fit:contain;border-radius:8px;background:#f5ecda}.hero .round{max-width:190px;margin:0 auto;border-radius:50%}
+.thing blockquote small,.wide blockquote small{display:block;font-size:16px;line-height:1.3;color:var(--soft);margin:-6px 0 0}.wide blockquote p{margin:0 0 10px}.glad,.leaf blockquote .glad{font:18px/1.35 Read,Georgia,serif;text-indent:0;margin:3px 0 0!important}.story>li>blockquote:first-child{margin-top:0}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:34px;border-top:1px solid var(--line);clear:both}.pair a{display:block;padding:12px 0 18px;color:var(--ink);text-decoration:none}.pair a+a{text-align:right}.pair small{display:block;font-size:16px;color:var(--soft)}.pair b{display:block;font:400 23px/1.1 Print,Read,Georgia,serif}
+.find{margin:18px 0 0;max-width:560px}.find input{width:100%;min-height:52px;padding:0 18px;border:1.5px solid var(--line);border-radius:26px;background:transparent;color:inherit;font:inherit;-webkit-appearance:none;appearance:none}.find input::placeholder{color:var(--soft);opacity:1}
+.hits{max-width:560px;color:var(--soft)}.hits a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}.hits small{font-size:16px;color:var(--soft)}
+.read .ring{--r:min(35vw,150px);position:relative;list-style:none;margin:20px auto 0;padding:0;width:min(100%,430px);height:calc(2*var(--r) + 136px)}.read .ring li{--a:calc(var(--k)*51.43deg - 90deg);position:absolute;left:50%;top:50%;margin:0;padding:0;width:104px;transform:translate(-50%,-50%) translate(calc(cos(var(--a))*var(--r)),calc(sin(var(--a))*var(--r)))}
+.ring::before{content:"";position:absolute;left:50%;top:50%;width:calc(2*var(--r));height:calc(2*var(--r));transform:translate(-50%,-50%);border:2px dashed var(--line);border-radius:50%}.read .ring a{display:grid;justify-items:center;padding:0;margin:0;text-align:center;color:var(--ink);text-decoration:none}.ring img{display:block;width:74px;height:74px;object-fit:cover;border-radius:50%;margin:0 auto;background:#f5ecda;box-shadow:0 0 0 5px var(--paper)}.read .ring b{display:inline-block;font-size:18px;line-height:1.02;background:var(--paper);padding:3px 5px 0;border-radius:6px}
+.read .ring .mid{transform:translate(-50%,-50%);text-align:center;width:130px}.read .ring .mid b{font-size:30px}.ring .mid span{display:block;color:var(--soft);font-size:17px;line-height:1.2}
+.top2 h2{margin-top:32px}.pull{margin:12px 0 0;padding:0 0 0 20px}.pull li,.front>ul li,.wide>ul li{margin:0 0 9px;padding-left:3px}.pull li::marker,.front>ul li::marker{color:var(--red)}.front>ul{max-width:36em;margin:12px 0 0;padding:0 0 0 20px}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px;margin-top:8px}.days a{display:block;color:var(--ink);text-decoration:none}.days img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:8px;background:#f5ecda}.read .days b{display:block;font-size:18px;line-height:1.1;margin-top:5px}.days .num{font-size:20px}
+.go2{display:inline-flex!important;align-items:center;min-height:48px;padding:0 22px!important;margin:6px 0 0!important;border:2px solid var(--ink);border-radius:24px;text-decoration:none!important}
+.houses{display:grid;gap:28px;margin-top:14px}.house h3{font-size:28px;margin-top:8px}.house>img{display:block;width:100%;height:auto;border-radius:8px}.house .facts{margin-top:8px}
+.learn{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}.learn>img{width:96px;height:auto;border-radius:8px}.learn h3{font-size:26px}.learn blockquote{margin-top:10px}.learn blockquote p{font-size:20px}
+.gaps li{padding-bottom:12px}.gaps h3{font-size:25px;margin:0}.gaps p{margin:4px 0 0;max-width:36em}.gaps p a{display:inline;color:inherit;text-decoration-color:var(--red);text-underline-offset:3px;padding:9px 2px}
+@media(min-width:640px){.bits{grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 16px}.bits.large{grid-template-columns:repeat(4,minmax(0,1fr))}.thing .bits{grid-template-columns:repeat(4,minmax(0,1fr))}.days{grid-template-columns:repeat(6,minmax(0,1fr));gap:20px 14px}.houses{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{float:right;width:min(330px,42%);margin:4px 0 14px 26px}.thing article{display:flow-root}.thing .facts{display:flow-root;overflow:hidden}.wide>.learn{max-width:46em}}
+@media(min-width:900px){.top2{display:grid;grid-template-columns:460px minmax(0,1fr);column-gap:50px;align-items:start}}
+@media(min-width:1000px){.leaf.thing{display:block}.bits{grid-template-columns:repeat(7,minmax(0,1fr))}.bits.large{grid-template-columns:repeat(4,minmax(0,1fr))}.houses{grid-template-columns:repeat(3,minmax(0,1fr))}.thing article{max-width:52em}}
+.qa{max-width:920px}
+.qa .crumb{align-items:center;justify-content:space-between;color:var(--soft)}
+.qa .tally{position:sticky;top:0;z-index:2;background:var(--paper);display:grid;grid-template-columns:1fr auto;align-items:center;margin-top:10px;column-gap:8px;font-size:17px}
+.qa .failed,.qa #reset{color:var(--no)}
+.qa #reset{min-height:44px;min-width:52px;text-decoration:underline;text-underline-offset:3px}
+.qa #reset:disabled{color:var(--soft);text-decoration:none;cursor:default}
+.qa progress{grid-column:1/-1;width:100%;height:6px;appearance:none;background:var(--line);border:0}
+.qa progress::-webkit-progress-bar{background:var(--line)}
+.qa progress::-webkit-progress-value{background:var(--ink)}
+.qa progress::-moz-progress-bar{background:var(--ink)}
+.qa summary{display:grid;grid-template-columns:auto 1fr auto;gap:9px;align-items:center;font:26px/1.15 Print,Read,Georgia,serif;cursor:pointer;padding:16px 0;color:var(--red)}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::before{content:"";border:solid currentColor;border-width:0 2px 2px 0;width:9px;height:9px;transform:rotate(-45deg)}
+.qa details[open] summary::before{transform:rotate(45deg)}
+.qa summary small{text-align:right;font:18px/1.6 Read,Georgia,serif;color:var(--soft)}
+.qa details,.qa section{border-bottom:1px solid var(--line)}
+.qa section:last-child{border:0}
+.qa section{display:grid;align-items:center;gap:12px;padding:16px 0;scroll-margin-top:62px}
+.qa section:first-of-type{padding-top:0}
+.qa section h3{font-size:21px;line-height:1.23;text-wrap:pretty}
+.qa section h3 span{color:var(--red)}
+.qa section p{margin:4px 0 0;color:var(--soft);line-height:1.33}
+.qa .marks{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:6px;font-size:17px}
+.qa label{position:relative;cursor:pointer;touch-action:manipulation}
+.qa input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;scroll-margin-top:60px}
+.qa label span{display:grid;place-items:center;min-height:46px;border:1px solid var(--line);border-radius:24px}
+.qa input:focus-visible+span{outline:3px solid var(--maybe);outline-offset:2px}
+.qa input:checked+span{border:2px solid var(--soft);background:color-mix(in srgb,var(--soft) 10%,var(--paper))}
+.qa [value="Pass"]:checked+span{border-color:var(--yes);background:var(--yes);color:var(--on)}
+.qa [value="Fail"]:checked+span{border-color:var(--no);background:var(--no);color:var(--on)}
+@media(min-width:720px){
+  .qa section{grid-template-columns:1fr 270px;gap:22px}
+  .qa>p{max-width:none}
+}
+@media(max-height:480px){
+  .qa h1{font-size:34px}
+  .qa>p{margin-top:4px}
+  .qa .tally{margin:0}
+  .qa summary{padding:10px 0}
+}
+</style></head><body>
+<header class="top"><a class="home" href="../../">Bite of Legend<small>the workshop</small></a><nav aria-label="Pages"><a href="../../">Concepts</a><a href="../../plans/">Plans</a><a href="../../try/">Try it</a><a href="../../models/">Models</a><a href="../../wiki/" aria-current=page>Wiki</a><a href="../../versions/">Versions</a></nav></header>
+<main class="read qa" data-key="qa.eaabc7d7b.de579c9879274a6a">
+<p class="crumb"><a href="../">Wiki</a><span>Version 18</span></p>
+<h1>Playtest checklist</h1>
+<p>Start with the smoke test every time. For a full run, continue through the other sections.</p>
+<p class="meta" id="storage">Marks stay in this browser for this version and checklist.</p>
+<div class="tally"><div role="status"><span id="count">0 of 34 checked</span> · <span id="failed">0 failed</span></div>
+<button id="reset" disabled>Reset</button><progress aria-label="Checks completed" value="0" max="34"></progress></div><details open><summary><span>Smoke test</span><small>0 / 8</small></summary><section><div><h3 id="step1"><span>1.</span> Tap Play in a fresh desktop browser profile at 852×393. Record your device.</h3><p id="pass1">Day 1 starts with clear guidance. Log this as a desktop browser at phone size.</p></div>
+<div class="marks" role="radiogroup" aria-labelledby="step1" aria-describedby="pass1"><label><input type="radio" name="check1" value="Pass"><span>Pass</span></label><label><input type="radio" name="check1" value="Fail"><span>Fail</span></label><label><input type="radio" name="check1" value="Unchecked" checked><span>Unchecked</span></label></div></section><section><div><h3 id="step2"><span>2.</span> Open the same version sideways on an actual iPhone and log it separately.</h3><p id="pass2">The game fills the screen and runs smoothly. Keep iPhone results separate.</p></div>
+<div class="marks" role="radiogroup" aria-labelledby="step2" aria-describedby="pass2"><label><input type="radio" name="check2" value="Pass"><span>Pass</span></label><label><input type="radio" name="check2" value="Fail"><span>Fail</span></label><label><input type="radio" name="check2" value="Unchecked" checked><span>Unchecked</span></label></div></section><section><div><h3 id="step3"><span>3.</span> Return to saved Day 3 and saved Day 4, playing each for 30 seconds.</h3><p id="pass3">Both saves open intact with smooth movement, working buttons, and no stalls.</p></div>
+<div class="marks" role="radiogroup" aria-labelledby="step3" aria-describedby="pass3"><label><input type="radio" name="check3" value="Pass"><span>Pass</span></label><label><input type="radio" name="check3" value="Fail"><span>Fail</span></label><label><input type="radio" name="check3" value="Unchecked" checked><span>Unchecked</span></label></div></section><section><div><h3 id="step4"><span>4.</span> Record and time entry into carving after a fresh launch, then again on a repeat.</h3><p id="pass4">No pause, loading screen, or blank frame. Carving controls respond at once both times.</p></div>
+<div class="marks" role="radiogroup" aria-labelledby="step4" aria-describedby="pass4"><label><input type="radio" name="check4" value="Pass"><span>Pass</span></label><label><input type="radio" name="check4" value="Fail"><span>Fail</span></label><label><input type="radio" name="check4" value="Unchecked" checked><span>Unchecked</span></label></div></section><section><div><h3 id="step5"><span>5.</span> Record and time entry into cooking after a fresh launch, then again on a repeat.</h3><p id="pass5">No pause, loading screen, or blank frame. Cooking controls respond at once both times.</p></div>
+<div class="marks" role="radiogroup" aria-labelledby="step5" aria-describedby="pass5"><label><input type="radio" name="check5" value="Pass"><span>Pass</span></label><label><input type="radio" name="check5" value="Fail"><span>Fail</span></label><label><input type="radio" name="check5" value="Unchecked" checked><span>Unchecked</span></label></div></section><section><div><h3 id="step6"><span>6.</span> Test left and right thumb controls around the stall while listening to game audio.</h3><p id="pass6">Movement and actions answer right away, sound plays cleanly, and nothing freezes.</p></div>
+<div class="marks" role="radiogroup" aria-labelledby="step6" aria-describedby="pass6"><label><input type="radio" name="check6" value="Pass"><span>Pass</span></label><label><input type="radio" name="check6" value="Fail"><span>Fail</span></label><label><input type="radio" name="check6" value="Unchecked" checked><span>Unchecked</span></label></div></section><section><div><h3 id="step7"><span>7.</span> Open the chest, press Fry from the stall, then ring the evening bell.</h3><p id="pass7">Chest opens cleanly, Fry reaches the skillet, and bell rings for evening service.</p></div>
+<div class="marks" role="radiogroup" aria-labelledby="step7" aria-describedby="pass7"><label><input type="radio" name="check7" value="Pass"><span>Pass</span></label><label><input type="radio" name="check7" value="Fail"><span>Fail</span></label><label><input type="radio" name="check7" value="Unchecked" checked><span>Unchecked</span></label></div></section><section><div><h3 id="step8"><span>8.</span> Save clips for timed transitions and retest every open blocker on this version.</h3><p id="pass8">Every transition and blocker retest has matching video labeled with version and device.</p></div>
+<div class="marks" role="radiogroup" aria-labelledby="step8" aria-describedby="pass8"><label><input type="radio" name="check8" value="Pass"><span>Pass</span></label><label><input type="radio" name="check8" value="Fail"><span>Fail</span></label><label><input type="radio" name="check8" value="Unchecked" checked><span>Unchecked</span></label></div></section></details><details><summary><span>Controls, world and audio</span><small>0 / 5</small></summary><section><div><h3 id="step9"><span>9.</span> Check morning stall cues and walk toward the gate using both thumb controls.</h3><p id="pass9">Tonight’s plate goal, gate direction, and right thumb actions are clear without guessing.</p></div>
+<div class="marks" role="radiogroup" aria-labelledby="step9" aria-describedby="pass9"><label><input type="radio" name="check9" value="Pass"><span>Pass</span></label><label><input type="radio" name="check9" value="Fail"><span>Fail</span></label><label><input type="radio" name="check9" value="Unchecked" checked><span>Unchecked</span></label></div></section><section><div><h3 id="step10"><span>10.</span> Open the map at the stall and outside the gate, then close it.</h3><p id="pass10">Map shows the village, gate, and Hare Meadow clearly and returns smoothly to play.</p></div>
+<div class="marks" role="radiogroup" aria-labelledby="step10" aria-describedby="pass10"><label><input type="radio" name="check10" value="Pass"><span>Pass</span></label><label><input type="radio" name="check10" value="Fail"><span>Fail</span></label><label><input type="radio" name="check10" value="Unchecked" checked><span>Unchecked</span></label></div></section><section><div><h3 id="step11"><span>11.</span> Use the magic hand on nearby items at the stall and outside.</h3><p id="pass11">Magic hand grabs and moves items reliably without locking or misplacing the hunter.</p></div>
+<div class="marks" role="radiogroup" aria-labelledby="step11" aria-describedby="pass11"><label><input type="radio" name="check11" value="Pass"><span>Pass</span></label><label><input type="radio" name="check11" value="Fail"><span>Fail</span></label><label><input type="radio" name="check11" value="Unchecked" checked><span>Unchecked</span></label></div></section><section><div><h3 id="step12"><span>12.</span> Walk outside the gate and break trees along the edge of the meadow.</h3><p id="pass12">Trees break cleanly with clear feedback and never snag or trap the hunter.</p></div>
+<div class="marks" role="radiogroup" aria-labelledby="step12" aria-describedby="pass12"><label><input type="radio" name="check12" value="Pass"><span>Pass</span></label><label><input type="radio" name="check12" value="Fail"><span>Fail</span></label><label><input type="radio" name="check12" value="Unchecked" checked><span>Unchecked</span></label></div></section><section><div><h3 id="step13"><span>13.</span> Play through hunt, kitchen, and evening with sound on, then toggle mute.</h3><p id="pass13">Music and effects fit every action, mute works right away, and audio never drops.</p></div>
+<div class="marks" role="radiogroup" aria-labelledby="step13" aria-describedby="pass13"><label><input type="radio" name="check13" value="Pass"><span>Pass</span></label><label><input type="radio" name="check13" value="Fail"><span>Fail</span></label><label><input type="radio" name="check13" value="Unchecked" checked><span>Unchecked</span></label></div></section></details><details><summary><span>Hunt and carving</span><small>0 / 5</small></summary><section><div><h3 id="step14"><span>14.</span> On Day 3, hunt a deer as the Tracker. Try your bow and every combat skill.</h3><p id="pass14">Bow aiming, hunter health, and named Rip, Slide, Stake, and Dodge buttons stay clear.</p></div>
+<div class="marks" role="radiogroup" aria-labelledby="step14" aria-describedby="pass14"><label><input type="radio" name="check14" value="Pass"><span>Pass</span></label><label><input type="radio" name="check14" value="Fail"><span>Fail</span></label><label><input type="radio" name="check14" value="Unchecked" checked><span>Unchecked</span></label></div></section><section><div><h3 id="step15"><span>15.</span> Let a beast charge and throw the hunter during a hunt, then recover.</h3><p id="pass15">Throw reads clearly, health drops visibly, and thumb control returns right after landing.</p></div>
+<div class="marks" role="radiogroup" aria-labelledby="step15" aria-describedby="pass15"><label><input type="radio" name="check15" value="Pass"><span>Pass</span></label><label><input type="radio" name="check15" value="Fail"><span>Fail</span></label><label><input type="radio" name="check15" value="Unchecked" checked><span>Unchecked</span></label></div></section><section><div><h3 id="step16"><span>16.</span> Note coins before hunting, finish the hunt, and haul the deer to carving.</h3><p id="pass16">Any coin gain shows a clear popup and hauling to stone stays smooth.</p></div>
+<div class="marks" role="radiogroup" aria-labelledby="step16" aria-describedby="pass16"><label><input type="radio" name="check16" value="Pass"><span>Pass</span></label><label><input type="radio" name="check16" value="Fail"><span>Fail</span></label><label><input type="radio" name="check16" value="Unchecked" checked><span>Unchecked</span></label></div></section><section><div><h3 id="step17"><span>17.</span> Inspect the deer on the carving stone before cutting, then complete every cut.</h3><p id="pass17">No bone sticks out before cutting, and every carving cut answers cleanly.</p></div>
+<div class="marks" role="radiogroup" aria-labelledby="step17" aria-describedby="pass17"><label><input type="radio" name="check17" value="Pass"><span>Pass</span></label><label><input type="radio" name="check17" value="Fail"><span>Fail</span></label><label><input type="radio" name="check17" value="Unchecked" checked><span>Unchecked</span></label></div></section><section><div><h3 id="step18"><span>18.</span> Finish carving and check both the kitchen camera view and top bar counters.</h3><p id="pass18">Camera shows kitchen stations clearly, and every counter and icon is clearly labeled.</p></div>
+<div class="marks" role="radiogroup" aria-labelledby="step18" aria-describedby="pass18"><label><input type="radio" name="check18" value="Pass"><span>Pass</span></label><label><input type="radio" name="check18" value="Fail"><span>Fail</span></label><label><input type="radio" name="check18" value="Unchecked" checked><span>Unchecked</span></label></div></section></details><details><summary><span>Chest, cooking and bell</span><small>0 / 6</small></summary><section><div><h3 id="step19"><span>19.</span> Walk up to the chest, check its action, open it, and check again.</h3><p id="pass19">The action reads “Open the chest” and changes once the chest opens.</p></div>
+<div class="marks" role="radiogroup" aria-labelledby="step19" aria-describedby="pass19"><label><input type="radio" name="check19" value="Pass"><span>Pass</span></label><label><input type="radio" name="check19" value="Fail"><span>Fail</span></label><label><input type="radio" name="check19" value="Unchecked" checked><span>Unchecked</span></label></div></section><section><div><h3 id="step20"><span>20.</span> Check chest items, My recipes, Cook it versus Taste it, and salt root guidance.</h3><p id="pass20">Items show names, recipes list ingredients, actions are distinct, and salt root is clear.</p></div>
+<div class="marks" role="radiogroup" aria-labelledby="step20" aria-describedby="pass20"><label><input type="radio" name="check20" value="Pass"><span>Pass</span></label><label><input type="radio" name="check20" value="Fail"><span>Fail</span></label><label><input type="radio" name="check20" value="Unchecked" checked><span>Unchecked</span></label></div></section><section><div><h3 id="step21"><span>21.</span> After the Day 4 salt lesson, press Cut, slice venison and add salt before frying.</h3><p id="pass21">Cut starts slicing right away, Slice shows the gesture, and salting works cleanly.</p></div>
+<div class="marks" role="radiogroup" aria-labelledby="step21" aria-describedby="pass21"><label><input type="radio" name="check21" value="Pass"><span>Pass</span></label><label><input type="radio" name="check21" value="Fail"><span>Fail</span></label><label><input type="radio" name="check21" value="Unchecked" checked><span>Unchecked</span></label></div></section><section><div><h3 id="step22"><span>22.</span> Press Fry from the stall, cook on the skillet, check meters, and flip meat.</h3><p id="pass22">Hunter reaches stove cleanly, Fry stays active, Flip explains gestures, and meters make sense.</p></div>
+<div class="marks" role="radiogroup" aria-labelledby="step22" aria-describedby="pass22"><label><input type="radio" name="check22" value="Pass"><span>Pass</span></label><label><input type="radio" name="check22" value="Fail"><span>Fail</span></label><label><input type="radio" name="check22" value="Unchecked" checked><span>Unchecked</span></label></div></section><section><div><h3 id="step23"><span>23.</span> Plate the finished dish, then tap Taste it on a first Roast Venison.</h3><p id="pass23">Plating directions stay clear, the top bar remains, and tasting reflects the salt added.</p></div>
+<div class="marks" role="radiogroup" aria-labelledby="step23" aria-describedby="pass23"><label><input type="radio" name="check23" value="Pass"><span>Pass</span></label><label><input type="radio" name="check23" value="Fail"><span>Fail</span></label><label><input type="radio" name="check23" value="Unchecked" checked><span>Unchecked</span></label></div></section><section><div><h3 id="step24"><span>24.</span> Walk straight to the bell after plating and ring it for evening service.</h3><p id="pass24">Bell shows Ring instead of Take and starts evening service on the first tap.</p></div>
+<div class="marks" role="radiogroup" aria-labelledby="step24" aria-describedby="pass24"><label><input type="radio" name="check24" value="Pass"><span>Pass</span></label><label><input type="radio" name="check24" value="Fail"><span>Fail</span></label><label><input type="radio" name="check24" value="Unchecked" checked><span>Unchecked</span></label></div></section></details><details><summary><span>Guests, book, film and late days</span><small>0 / 5</small></summary><section><div><h3 id="step25"><span>25.</span> Serve evening guests at the counter through coins, shop page, and next morning.</h3><p id="pass25">Guest orders read clearly, served plates earn coins, and next morning opens cleanly.</p></div>
+<div class="marks" role="radiogroup" aria-labelledby="step25" aria-describedby="pass25"><label><input type="radio" name="check25" value="Pass"><span>Pass</span></label><label><input type="radio" name="check25" value="Fail"><span>Fail</span></label><label><input type="radio" name="check25" value="Unchecked" checked><span>Unchecked</span></label></div></section><section><div><h3 id="step26"><span>26.</span> Open the menu book, check plate counts and guest cards, then tap X.</h3><p id="pass26">Counts match top bar, guest cards never contradict or overlap faces, and X closes.</p></div>
+<div class="marks" role="radiogroup" aria-labelledby="step26" aria-describedby="pass26"><label><input type="radio" name="check26" value="Pass"><span>Pass</span></label><label><input type="radio" name="check26" value="Fail"><span>Fail</span></label><label><input type="radio" name="check26" value="Unchecked" checked><span>Unchecked</span></label></div></section><section><div><h3 id="step27"><span>27.</span> Watch any game film or close-up all the way in and back out.</h3><p id="pass27">Film runs smoothly with sound, hides speech and orders, and restores control right away.</p></div>
+<div class="marks" role="radiogroup" aria-labelledby="step27" aria-describedby="pass27"><label><input type="radio" name="check27" value="Pass"><span>Pass</span></label><label><input type="radio" name="check27" value="Fail"><span>Fail</span></label><label><input type="radio" name="check27" value="Unchecked" checked><span>Unchecked</span></label></div></section><section><div><h3 id="step28"><span>28.</span> Play full Days 5 and 7 from morning prep through evening service.</h3><p id="pass28">Later dishes, guests, shop items, and day transitions all run without broken cues.</p></div>
+<div class="marks" role="radiogroup" aria-labelledby="step28" aria-describedby="pass28"><label><input type="radio" name="check28" value="Pass"><span>Pass</span></label><label><input type="radio" name="check28" value="Fail"><span>Fail</span></label><label><input type="radio" name="check28" value="Unchecked" checked><span>Unchecked</span></label></div></section><section><div><h3 id="step29"><span>29.</span> Play Days 8 to 12, clearing the dungeon and serving the drake supper.</h3><p id="pass29">Dungeon hunt, carving, cooking, and drake supper play end to end without blockers.</p></div>
+<div class="marks" role="radiogroup" aria-labelledby="step29" aria-describedby="pass29"><label><input type="radio" name="check29" value="Pass"><span>Pass</span></label><label><input type="radio" name="check29" value="Fail"><span>Fail</span></label><label><input type="radio" name="check29" value="Unchecked" checked><span>Unchecked</span></label></div></section></details><details><summary><span>Two players, saves, wording and pacing</span><small>0 / 5</small></summary><section><div><h3 id="step30"><span>30.</span> Play a two-player session together through hunting, carving, cooking, and evening service.</h3><p id="pass30">Both hunters move smoothly together, controls never clash, and shared stations stay responsive.</p></div>
+<div class="marks" role="radiogroup" aria-labelledby="step30" aria-describedby="pass30"><label><input type="radio" name="check30" value="Pass"><span>Pass</span></label><label><input type="radio" name="check30" value="Fail"><span>Fail</span></label><label><input type="radio" name="check30" value="Unchecked" checked><span>Unchecked</span></label></div></section><section><div><h3 id="step31"><span>31.</span> Choose New game in a disposable browser profile. Check other profiles separately.</h3><p id="pass31">Disposable save resets to Day 1 while saved Day 3 and Day 4 stay.</p></div>
+<div class="marks" role="radiogroup" aria-labelledby="step31" aria-describedby="pass31"><label><input type="radio" name="check31" value="Pass"><span>Pass</span></label><label><input type="radio" name="check31" value="Fail"><span>Fail</span></label><label><input type="radio" name="check31" value="Unchecked" checked><span>Unchecked</span></label></div></section><section><div><h3 id="step32"><span>32.</span> Read every speech bubble, button, and label across stall, hunt, and kitchen.</h3><p id="pass32">No odd wording, no cut-off or covering bubbles, and nothing floats over your hunter.</p></div>
+<div class="marks" role="radiogroup" aria-labelledby="step32" aria-describedby="pass32"><label><input type="radio" name="check32" value="Pass"><span>Pass</span></label><label><input type="radio" name="check32" value="Fail"><span>Fail</span></label><label><input type="radio" name="check32" value="Unchecked" checked><span>Unchecked</span></label></div></section><section><div><h3 id="step33"><span>33.</span> Time a full day from hunt to service, ignoring tester thinking pauses.</h3><p id="pass33">Active play flows briskly across every stage with no slow stalls or dead waits.</p></div>
+<div class="marks" role="radiogroup" aria-labelledby="step33" aria-describedby="pass33"><label><input type="radio" name="check33" value="Pass"><span>Pass</span></label><label><input type="radio" name="check33" value="Fail"><span>Fail</span></label><label><input type="radio" name="check33" value="Unchecked" checked><span>Unchecked</span></label></div></section><section><div><h3 id="step34"><span>34.</span> Log actual iPhone and desktop 852×393 passes separately with clips for failed checks.</h3><p id="pass34">Every failure and blocker retest includes recorded video, exact device, and version tested.</p></div>
+<div class="marks" role="radiogroup" aria-labelledby="step34" aria-describedby="pass34"><label><input type="radio" name="check34" value="Pass"><span>Pass</span></label><label><input type="radio" name="check34" value="Fail"><span>Fail</span></label><label><input type="radio" name="check34" value="Unchecked" checked><span>Unchecked</span></label></div></section></details></main><script>const qa = document.querySelector('.qa'), key = qa.dataset.key;
+const groups = [...qa.querySelectorAll('details')];
+const checks = [...qa.querySelectorAll('.marks')];
+const reset = document.getElementById('reset');
+function unavailable() {
+  document.getElementById('storage').textContent = 'Storage unavailable. Marks may disappear when you leave this page.';
+}
+function update(save) {
+  const marks = checks.map(row => row.querySelector(':checked').value);
+  const done = marks.filter(mark => mark !== 'Unchecked').length;
+  document.getElementById('count').textContent = `${done} of ${marks.length} checked`;
+  const failed = document.getElementById('failed');
+  failed.textContent = marks.filter(mark => mark === 'Fail').length + ' failed';
+  failed.classList.toggle('failed', marks.includes('Fail'));
+  qa.querySelector('progress').value = done;
+  reset.disabled = !done;
+  for (const group of groups) {
+    const count = group.querySelectorAll('input:checked:not([value="Unchecked"])').length;
+    const errors = group.querySelectorAll('input:checked[value="Fail"]').length;
+    const summary = group.querySelector('small');
+    summary.textContent = count + ' / ' + group.querySelectorAll('.marks').length + (errors ? ' · ' + errors + ' failed' : '');
+    summary.classList.toggle('failed', errors > 0);
+  }
+  if (save) {
+    try {
+      if (done) localStorage.setItem(key, JSON.stringify(marks));
+      else localStorage.removeItem(key);
+    } catch { unavailable(); }
+  }
+}
+try {
+  const saved = JSON.parse(localStorage.getItem(key));
+  if (Array.isArray(saved) && saved.length === checks.length) {
+    checks.forEach((row, i) => {
+      for (const input of row.querySelectorAll('input')) if (input.value === saved[i]) input.checked = true;
+    });
+  }
+} catch { unavailable(); }
+update(false);
+qa.addEventListener('change', () => update(true));
+reset.addEventListener('click', () => {
+  if (!confirm('Clear every mark on this checklist for this version?')) return;
+  for (const row of checks) row.querySelector('[value="Unchecked"]').checked = true;
+  update(true);
+});
+</script></body></html>
