@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f5ecda" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#211a14" media="(prefers-color-scheme: dark)">
+<title>Feed the Village: The restaurant</title><link rel="icon" href="../../icon.png"><link rel="apple-touch-icon" href="../../icon.png">
+<style>@font-face{font-family:Print;src:url(../../fonts/BookPrint.ttf);font-display:swap;unicode-range:U+0-2F,U+3A-FFFF}@font-face{font-family:Read;src:url(../../fonts/BookRead.ttf);font-display:swap}:root{color-scheme:light dark;--paper:#f5ecda;--ink:#2a2019;--soft:#655444;--line:#d9c9ac;--yes:#2b7341;--maybe:#8c5806;--no:#a33a28;--on:#fffaf0;--red:#96331f}
+@media(prefers-color-scheme:dark){:root{--paper:#211a14;--ink:#f1e6d2;--soft:#c5b39a;--line:#4a3c2f;--yes:#6cbd84;--maybe:#e0a742;--no:#e88a74;--on:#1a130d;--red:#e59a7d}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.45 Read,Georgia,serif;overflow-x:clip;--side:max(16px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:Print,Read,Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+[hidden]{display:none!important}
+button,select{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button{background:none;border:0;padding:0}
+button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible,.chip:focus-within{outline:3px solid var(--maybe);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:20px;padding:6px var(--side) 0;max-width:1500px;margin:0 auto}
+.home{display:inline-flex;align-items:baseline;gap:8px;min-height:44px;padding-top:10px;font:23px/1.05 Print,Read,Georgia,serif;color:var(--ink);text-decoration:none;white-space:nowrap}
+.home small{font:16px/1 Read,Georgia,serif;color:var(--soft)}
+.top nav{display:flex;column-gap:14px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--side));padding:0 var(--side)}.top nav::-webkit-scrollbar{display:none}
+.top nav a{display:inline-flex;flex:none;font-size:17px;align-items:center;min-height:44px;color:var(--soft);text-decoration:none;white-space:nowrap}
+.top nav a[aria-current]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--red)}
+main{max-width:1500px;margin:0 auto;padding:0 var(--side)}
+h1{font-size:clamp(36px,7vw,54px);margin-top:6px}
+
+.filters{display:flex;gap:4px;font-size:17px;margin:10px calc(-1*var(--side)) 0;padding:3px var(--side);overflow-x:auto;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}
+.chip{position:relative;display:inline-flex;align-items:center;flex:none;min-height:44px;padding:0 9px 0 11px;border:1.5px solid var(--line);border-radius:22px;white-space:nowrap}
+label.chip::after{content:"";width:7px;height:7px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 2px 0 7px}
+.chip select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:17px;color:#2a2019;background:#fffaf0}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}label.chip.on::after{border-color:var(--paper)}
+#sort span{display:none}#sort{gap:8px}#sort svg{transition:transform .2s}#sort.up svg{transform:scaleY(-1)}
+.mine{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 14px;margin-top:8px;color:var(--soft)}
+.copy{min-height:44px;padding:0 18px;border-radius:22px;background:var(--yes);color:var(--on)}
+
+#grid h2{font-size:27px;margin:22px 0 10px}#grid h2 small{font:16px/1.3 Read,Georgia,serif;color:var(--soft);margin-left:10px;white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+.card{display:block;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.card img,.card .none{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:5px;background:#f5ecda}
+.none{display:grid!important;place-items:center;border:1.5px dashed var(--line);background:none!important;color:var(--soft);font:26px/1 Print,Read,Georgia,serif}
+.card p{display:flex;align-items:baseline;justify-content:space-between;margin:5px 0 0;line-height:1.1}
+.num{font:22px/1 Print,Read,Georgia,serif;color:var(--red)}
+.card b{display:block;font:400 21px/1.08 Print,Read,Georgia,serif;margin-top:1px;overflow-wrap:break-word}
+.said{font-size:16px}.said.y{color:var(--yes)}.said.m{color:var(--maybe)}.said.n{color:var(--no)}
+.tag{display:block;font-size:16px;line-height:1.2;color:var(--soft);margin-top:2px}.tag.now{color:var(--red)}
+.empty{padding:40px 0;color:var(--soft)}
+#end{padding:44px 0 calc(30px + env(safe-area-inset-bottom,0px));max-width:760px}#end p{margin:6px 0 0;color:var(--soft)}
+textarea{width:100%;min-height:104px;margin-top:12px;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:transparent;color:inherit;font:inherit}
+
+#one{touch-action:pan-y;overflow-x:clip}
+.walk{display:flex;align-items:center;gap:4px;margin:0 -8px 2px}.walk button{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:44px;min-height:44px}
+#back{padding-right:10px}#where{flex:1;text-align:right;color:var(--soft);padding-right:6px}.walk button:disabled{opacity:.25}
+.pic{margin:0 calc(-1*var(--side))}
+.pic img{display:block;width:100%;height:auto;background:#f5ecda center/cover no-repeat}
+.pic .none{aspect-ratio:4/3;margin:0 var(--side);font-size:34px;border-radius:6px}
+#art{padding-bottom:18px}
+#art h1{font-size:clamp(33px,8.6vw,46px);margin-top:12px}#art h1 .num{font-size:1em;margin-right:.28em}
+.meta{margin:5px 0 0;color:var(--soft);font-size:17px}.meta b{font-weight:400;color:var(--red)}
+.line{font-size:21px;line-height:1.35;margin:10px 0 0}
+dl{margin:14px 0 0;display:grid;gap:12px}dt{color:var(--soft);font-size:17px}dd{margin:1px 0 0}dd a{color:inherit;overflow-wrap:anywhere;display:inline-block;padding:9px 0}
+.ask{position:sticky;bottom:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px 0 calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--paper) 10px)}
+.ask button{min-height:52px;border-radius:26px;border:2px solid var(--c);color:var(--c);font-size:19px;background:var(--paper)}
+.ask .y{--c:var(--yes)}.ask .m{--c:var(--maybe)}.ask .n{--c:var(--no)}
+.ask button[aria-pressed=true]{background:var(--c);color:var(--on)}
+.in-r{animation:inr .22s ease-out}.in-l{animation:inl .22s ease-out}@keyframes inr{from{transform:translateX(60px);opacity:0}}@keyframes inl{from{transform:translateX(-60px);opacity:0}}
+
+@media(min-width:640px){.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 16px}#sort span{display:inline}.filters{gap:8px;font-size:18px}.chip{padding:0 15px}}
+@media(min-width:1000px){.cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 20px}}
+@media(min-width:1360px){.cards{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:640px) and (max-height:520px){h1{font-size:32px;margin-top:0}.top{padding-top:0}#list h1{display:none}.read h1{font-size:36px;margin-top:10px}.read h2{font-size:29px;margin-top:30px}}
+@media(min-width:640px){
+#one{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(300px,1fr);grid-template-rows:auto 1fr auto;column-gap:24px;align-items:start}
+.pic{grid-row:1/4;margin:0;position:sticky;top:8px}.pic img{border-radius:6px;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);width:auto;max-width:100%;margin:0 auto}.pic .none{margin:0}
+.walk,#art,.ask{grid-column:2}#art h1{font-size:clamp(30px,3.6vw,46px);margin-top:4px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.new{display:flex;flex-wrap:wrap;align-items:center;column-gap:16px;margin:4px 0 0;color:var(--soft)}.new a{display:inline-flex;align-items:center;min-height:44px;color:var(--red)}
+.read{padding-bottom:20px}.read>p{max-width:36em;margin:10px 0 0}.read h2{font-size:clamp(29px,3.4vw,38px);margin:40px 0 0}.read>.line{margin-top:10px}
+.read .pic{position:static}.item{padding:22px 0 26px;border-bottom:1px solid var(--line)}.item .pic img,.more img{display:block;width:100%;height:auto}.more{margin:14px calc(-1*var(--side)) 0}
+.item h3{font-size:clamp(29px,7.4vw,38px);margin-top:12px}.item h3 .num{font-size:1em;margin-right:.28em}.item p{margin:8px 0 0}.item em{color:var(--red);font-style:normal}
+.item .ask{position:static;padding:16px 0 0;background:none}
+.shots{display:grid;gap:18px;margin:16px calc(-1*var(--side)) 0}.shots figure{margin:0}.shots img{display:block;width:100%;height:auto}figcaption{padding:5px var(--side) 0;color:var(--soft);font-size:17px}
+@media(min-width:640px){.item{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);column-gap:26px;align-content:start}.item .pic{grid-column:1;grid-row:1/3;margin:0}.item .tell{grid-column:2;grid-row:1}.item h3{margin-top:0;font-size:clamp(28px,3.4vw,40px)}.item .ask{grid-column:2;grid-row:2;align-self:start}.more{grid-column:1;margin:16px 0 0}.item .pic img,.more img,.shots img{border-radius:6px}
+.shots{grid-template-columns:repeat(2,minmax(0,1fr));margin-inline:0}.shots figcaption{padding-inline:0}}
+@media(min-width:1000px){.shots:has(figure:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}}
+.map{position:relative;margin:16px calc(-1*var(--side)) 0;overflow:hidden}.map img{display:block;width:100%;height:auto}.map canvas{position:absolute;inset:0;width:100%;height:100%}
+.map b{position:absolute;transform:translate(-50%,-50%);font:400 17px/1 Print,Read,Georgia,serif;color:#2a1c12;background:#fbf4e4e0;padding:3px 7px 4px;border-radius:5px;white-space:nowrap}.map .us{background:#96331f;color:#fffaf0;font-size:20px;padding:5px 9px 6px}
+@media(min-width:640px){.map{margin-inline:0;border-radius:6px;max-width:900px}.map b{font-size:21px}.map .us{font-size:25px}}
+@media(min-width:640px) and (max-height:520px){.map{max-width:none}}
+
+/* How it works: the list of its pages, and one page */
+.toc{display:grid;margin-top:14px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:34px minmax(0,1fr);align-content:start;padding:14px 0 16px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.row>*{grid-column:2}.row .num{grid-column:1;grid-row:1;font-size:25px;line-height:1.1}.row b{font:400 26px/1.1 Print,Read,Georgia,serif}.row span:not(.num){margin-top:5px;line-height:1.35}.row small{font-size:16px;color:var(--soft);margin-top:5px;line-height:1.3}.row .now{color:var(--red)}
+.off b,.off .num{color:var(--soft)}
+.leaf article{max-width:36em}.leaf .side{display:none}
+.leaf p{margin:14px 0 0}.leaf .line{margin-top:10px}.leaf .meta{margin-top:8px}.leaf h3{font-size:24px;margin-top:26px}
+.changed{padding:9px 0 9px 13px;border-left:3px solid var(--red);line-height:1.35}.changed b{font-weight:400;color:var(--red)}
+.leaf p b,.leaf li b,.leaf td b{font-family:Print,Read,Georgia,serif;font-weight:400;font-size:1.09em}.leaf .changed b{font:inherit}.leaf em{font-style:normal;color:var(--red)}
+.leaf p a,.leaf li a,.leaf td a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px;padding:13px 3px;margin:0 -3px}
+figure{margin:18px calc(-1*var(--side)) 0}figure img{display:block;width:100%;height:auto}.leaf figcaption{line-height:1.3}
+.draw{margin-top:14px;padding:0 3px}.draw svg{display:block;width:100%;height:auto;margin:0 auto}
+table{width:100%;border-collapse:collapse;margin:16px 0 0;line-height:1.3;font-variant-numeric:lining-nums tabular-nums}
+th{font-weight:400;font-size:16px;color:var(--soft);text-align:left;vertical-align:bottom}td{vertical-align:top}
+td,th{padding:8px 12px 8px 0;border-bottom:1px solid var(--line)}td:last-child,th:last-child{padding-right:0}
+.n{text-align:right}td.n,.s{white-space:nowrap}td.d{color:var(--red);font-size:19px;padding-right:14px}
+.leaf ul,.leaf ol{margin:12px 0 0;padding:0 0 0 20px}.leaf li{margin:0 0 9px;padding-left:3px}.leaf li::marker{color:var(--red)}
+blockquote{margin:18px 0 0;padding:0 0 0 .62em}blockquote p{font:23px/1.22 Print,Read,Georgia,serif;text-indent:-.42em}.leaf blockquote p{margin:0 0 10px}blockquote+blockquote{margin-top:12px}
+.soon{margin-top:40px;padding:16px 16px 9px;border:1.5px dashed var(--line);border-radius:10px}.read .soon h2{margin:0;font-size:27px}
+.on{margin-top:26px;border-top:1px solid var(--line)}
+.go{display:grid;grid-template-columns:minmax(0,1fr) 26px;align-items:center;padding:12px 0 14px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.go small{font-size:16px;color:var(--soft)}.go b{grid-column:1;font:400 27px/1.1 Print,Read,Georgia,serif}.go .num{font-size:1em;margin-right:.35em}.go svg{grid-column:2;grid-row:1/3;width:26px;height:26px;fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.all{display:inline-flex;align-items:center;min-height:48px;color:var(--soft)}
+@media(min-width:640px){.toc{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:34px}figure{margin-inline:0}figure img{border-radius:6px}.leaf figcaption{padding-inline:0}.leaf .draw{float:right;width:min(420px,50%);margin:6px 0 14px 30px;padding:0}.leaf article{max-width:46em}.leaf .line,.leaf article>p{max-width:36em}.t,.soon,blockquote,.leaf ul{display:flow-root}.leaf .on,.long,.clear{clear:both}}
+@media(min-width:1000px){.leaf{display:grid;grid-template-columns:230px minmax(0,46em);column-gap:64px;align-items:start}.leaf .side{display:grid;position:sticky;top:10px;margin-top:14px;border-top:1px solid var(--line)}
+.side a{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--soft);text-decoration:none;border-bottom:1px solid var(--line)}.side a[aria-current]{color:var(--ink)}.side .num{font-size:20px;min-width:22px}}
+
+/* Versions of the game */
+.lead{display:grid;gap:14px;justify-items:start}
+.act{margin:14px 0 0!important}.play{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:23px;border:2px solid var(--yes);color:var(--yes);text-decoration:none}.play.big{background:var(--yes);color:var(--on);font-size:20px;min-height:52px;border-radius:26px}
+.ver{padding:26px 0 24px;border-bottom:1px solid var(--line)}.ver h2{margin:0!important}.ver .line{font-size:21px;margin-top:9px}.ver .meta{margin-top:6px}.ver ul{margin:12px 0 0;padding:0 0 0 20px;max-width:36em}.ver li{margin:0 0 8px;padding-left:3px}.ver li::marker{color:var(--red)}
+@media(max-width:380px){.top nav{column-gap:11px}.top nav a{font-size:16px}}
+@media(min-width:640px){.top nav{column-gap:20px}.lead{grid-template-columns:minmax(0,34em) auto;align-items:center;justify-content:space-between;gap:30px}.ver{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);column-gap:40px}.ver .tell{display:contents}.ver .tell>*{grid-column:1}.ver .tell>ul{grid-column:2;grid-row:1/9;margin-top:4px}.ver .act{align-self:start}}
+</style></head><body>
+<header class="top"><a class="home" href="../../">Feed the Village<small>the workshop</small></a><nav aria-label="Pages"><a href="../../">Concepts</a><a href="../../drake/">Drake</a><a href="../../town/">Town</a><a href="../../how/" aria-current=page>How it works</a><a href="../../versions/">Versions</a></nav></header>
+<main class="read leaf"><nav class="side" aria-label="All pages"><a href="../a-day/"><span class="num">1</span>A day in the game</a><a href="../hunting/"><span class="num">2</span>Hunting</a><a href="../bringing-home/"><span class="num">3</span>Bringing it home</a><a href="../carving/"><span class="num">4</span>Carving</a><a href="../cooking/"><span class="num">5</span>Cooking</a><a href="../guests/"><span class="num">6</span>The guests</a><a href="../restaurant/" aria-current=page><span class="num">7</span>The restaurant</a><a href="../learning/"><span class="num">8</span>Learning</a><a href="../together/"><span class="num">9</span>Playing together</a><a href="../land/"><span class="num">10</span>The village and the wide land</a><a href="../looks/"><span class="num">11</span>How it looks and sounds</a><a href="../how-its-built/"><span class="num">12</span>How it’s built and gets to your phone</a></nav><article><h1>The restaurant</h1><p class="line">You begin with a stall at the edge of the village, and this is how it turns into a great house.</p><p class="meta">Page 7, checked December 24, 7:47 PM</p><figure class="draw"><svg xmlns="http://www.w3.org/2000/svg" class="d07" viewBox="0 0 360 250" role="img" aria-labelledby="d07-t">
+<title id="d07-t">Five houses side by side: stall, cookshop, tavern, inn and great house, each bigger than the one before</title>
+<style>
+svg.d07{--i:var(--ink,#2a2019);--s:var(--soft,#655444);--l:var(--line,#d9c9ac);--p:var(--paper,#f5ecda);--r:var(--red,#96331f);max-width:640px}
+@media(prefers-color-scheme:dark){svg.d07{--i:var(--ink,#f1e6d2);--s:var(--soft,#c5b39a);--l:var(--line,#4a3c2f);--p:var(--paper,#211a14);--r:var(--red,#e59a7d)}}
+.d07 text{font-family:Read,Georgia,serif;font-variant-numeric:lining-nums;fill:var(--s);stroke:none}
+.d07 .n{font-family:Print,Georgia,serif;fill:var(--i)}
+.d07 .k{fill:none;stroke:var(--i);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.d07 .w{fill:#f0b93e;stroke:var(--i);stroke-width:1.6}
+.d07 .b{fill:var(--p);stroke:var(--i);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.d07 .t{fill:var(--l);stroke:var(--i);stroke-width:2;stroke-linejoin:round}
+</style>
+<path d="M6 176H354" class="k"/>
+<path d="M13 176V132M53 176V132" class="k"/><path d="M11 132h44l5 13a5 5 0 0 1-10.800 0 5 5 0 0 1-10.800 0 5 5 0 0 1-10.800 0 5 5 0 0 1-10.800 0 5 5 0 0 1-10.800 0z" class="t"/><rect x="11" y="157" width="44" height="6" class="b"/><path d="M22 176v-13M44 176v-13M33 145v5" class="k"/><circle cx="33" cy="152.5" r="3" class="w"/>
+<rect x="72" y="136" width="48" height="40" class="b"/><path d="M67 138l29-26 29 26z" class="t"/><rect x="78" y="146" width="16" height="13" class="w"/><path d="M86 146v13M76 161h20" class="k"/><path d="M102 176v-22a6 6 0 0 1 12 0v22" class="b"/>
+<path d="M176 114v-28h9v36" class="b"/><rect x="136" y="126" width="56" height="50" class="b"/><path d="M131 128l33-32 33 32z" class="t"/><rect x="142" y="138" width="14" height="14" class="w"/><rect x="172" y="138" width="14" height="14" class="w"/><path d="M157 176v-22a7 7 0 0 1 14 0v22" class="b"/><path d="M180 81c-4-5 4-7 0-13M149 138v14M179 138v14" class="k"/><rect x="158" y="110" width="12" height="9" class="w"/>
+<path d="M214 90v-26h9v18" class="b"/><rect x="206" y="96" width="58" height="80" class="b"/><path d="M201 98l34-32 34 32z" class="t"/><rect x="213" y="106" width="13" height="14" class="w"/><rect x="213" y="136" width="13" height="14" class="w"/><rect x="244" y="106" width="13" height="14" class="w"/><rect x="244" y="136" width="13" height="14" class="w"/><rect x="228.5" y="106" width="13" height="14" class="w"/><path d="M206 128h58M201 134h-9M194 134v3" class="k"/><rect x="189" y="137" width="10" height="9" class="t"/><path d="M227 176v-26a8 8 0 0 1 16 0v26" class="b"/><path d="M218 59c-4-5 4-7 0-13" class="k"/>
+<rect x="326" y="48" width="26" height="128" class="b"/><path d="M321 50l18-32 18 32z" class="t"/><path d="M339 18v-14l13 5-13 5" class="t"/><rect x="276" y="84" width="54" height="92" class="b"/><path d="M271 86l32-34 32 34z" class="t"/><rect x="282" y="94" width="12" height="14" class="w"/><rect x="282" y="120" width="12" height="14" class="w"/><rect x="312" y="94" width="12" height="14" class="w"/><rect x="312" y="120" width="12" height="14" class="w"/><rect x="297" y="94" width="12" height="14" class="w"/><rect x="333" y="60" width="12" height="16" class="w"/><rect x="333" y="90" width="12" height="16" class="w"/><rect x="333" y="120" width="12" height="16" class="w"/><rect x="297" y="68" width="12" height="10" class="w"/><path d="M276 114h50" class="k"/><path d="M292 176v-28a11 11 0 0 1 22 0v28M303 176v-38" class="b"/>
+<text class="n" x="33" y="201" font-size="16.500" text-anchor="middle">Stall</text><text x="33" y="226" font-size="15.500" text-anchor="middle">yours</text>
+<text class="n" x="96" y="201" font-size="16.500" text-anchor="middle">Cookshop</text><circle cx="83" cy="221" r="6" class="w"/><text x="94" y="226" font-size="15.500">70</text>
+<text class="n" x="164" y="201" font-size="16.500" text-anchor="middle">Tavern</text><circle cx="147" cy="221" r="6" class="w"/><text x="158" y="226" font-size="15.500">400</text>
+<text class="n" x="235" y="201" font-size="16.500" text-anchor="middle">Inn</text><circle cx="214" cy="221" r="6" class="w"/><text x="225" y="226" font-size="15.500">1500</text>
+<text class="n" x="314" y="201" font-size="16.500" text-anchor="middle">Great House</text><circle cx="293" cy="221" r="6" class="w"/><text x="304" y="226" font-size="15.500">5000</text>
+</svg></figure><h2>Five houses</h2><div class="t"><table><thead><tr><th>If you cook alone</th><th class=n>Seats</th><th class=n>Dishes on the menu</th><th class=n>Guests</th></tr></thead><tbody><tr><td class=s>Stall</td><td class=n>4</td><td class=n>2</td><td class=n>6</td></tr><tr><td class=s>Cookshop</td><td class=n>8</td><td class=n>3</td><td class=n>8</td></tr><tr><td class=s>Tavern</td><td class=n>14</td><td class=n>4</td><td class=n>11</td></tr><tr><td class=s>Inn</td><td class=n>24</td><td class=n>5</td><td class=n>13</td></tr><tr><td>Great House</td><td class=n>32</td><td class=n>6</td><td class=n>15</td></tr></tbody></table></div><div class="t"><table><thead><tr><th>If you’re four</th><th class=n>Costs</th><th class=n>Seats</th><th class=n>Guests</th></tr></thead><tbody><tr><td class=s>Stall</td><td class=n>nothing</td><td class=n>8</td><td class=n>17</td></tr><tr><td class=s>Cookshop</td><td class=n>133</td><td class=n>12</td><td class=n>24</td></tr><tr><td class=s>Tavern</td><td class=n>760</td><td class=n>20</td><td class=n>35</td></tr><tr><td class=s>Inn</td><td class=n>2850</td><td class=n>24</td><td class=n>46</td></tr><tr><td>Great House</td><td class=n>9500</td><td class=n>32</td><td class=n>56</td></tr></tbody></table></div><p>The first three evenings are smaller, so that your hands can learn the way. Friends earn more, so the next house costs more: 1.3 times as much for two of you, 1.6 for three, 1.9 for four. The carpenter names his price once and never asks for more after that, even if a friend joins later. You pay in the evening, and in the morning the new house stands there with everything you own.</p><p>It’s meant to take about a week for each: the cookshop on day 6, the tavern on day 13, the inn on day 20, the great house near the end of the month.</p><h2>Your good name</h2><p>It goes from 0 to 100 and starts at 50.</p><div class="t"><table><thead><tr><th class=s colspan=2>Everybody ate, and</th></tr></thead><tbody><tr><td>the food had two stars</td><td class=n>+2</td></tr><tr><td>the food had three stars</td><td class=n>+3</td></tr></tbody></table></div><p>One guest who leaves hungry takes away what five happy ones bring. At 100 a fifth more people come, and closer together. At 0 it’s a fifth fewer, and they take their time. Even if everything goes well every evening, it takes more than three weeks to get there.</p><h2>What the carpenter has</h2><p>After every evening he shows you at most three things. The kitchen:</p><div class="t"><table><thead><tr><th class=s></th><th class=n>Coins</th><th>What it does</th></tr></thead><tbody><tr><td>Second pan, third pan</td><td class=n>12, 24</td><td>one more plate at a time</td></tr><tr><td>Two stools, twice</td><td class=n>6, 12</td><td>two more can sit</td></tr><tr><td>Deep shelves</td><td class=n>6</td><td>a much bigger chest</td></tr><tr><td class=s>Herb garden</td><td class=n>10</td><td>three fresh herbs every morning</td></tr><tr><td class=s>Fine knife</td><td class=n>10</td><td>hold it down and it goes on slicing</td></tr><tr><td>Second hearth</td><td class=n>12</td><td>fry it first, then boil it</td></tr><tr><td class=s>Ice cellar</td><td class=n>14</td><td>meat stays good three times as long</td></tr><tr><td class=s>Smokehouse</td><td class=n>16</td><td>smoked meat never goes bad</td></tr><tr><td class=s>Clay oven</td><td class=n>22</td><td>meat closed in clay</td></tr></tbody></table></div><p>The pot and the mortar cost nothing. They stand there one morning because somebody asked for something.</p><h2>Nice things</h2><p>A lantern, a painted sign, flowers, an awning, stools, a better counter, tables, tablecloths, plates. Each comes plain, good or fine:</p><div class="t"><table><thead><tr><th class=s></th><th class=s>Coins</th><th class=n>Style</th></tr></thead><tbody><tr><td class=s>Plain</td><td class=s>5 to 8</td><td class=n>1</td></tr><tr><td>Good, from the cookshop on</td><td class=s>20 to 32</td><td class=n>2</td></tr><tr><td>Fine, from the tavern on</td><td class=s>80 to 120</td><td class=n>4</td></tr></tbody></table></div><p>And there are things nobody can sell you: antlers over the counter, a hyena’s pelt, a lamp made of drake scale. Those you have to hunt for first.</p><p>Style decides who sits down with you. With 7 the merchants come, with 14 the knights (and the drunks stay away), with 28 the duke. What they pay is on the page about <a href="../guests/">the guests</a>.</p><p>After the first evening a name hangs over your counter: The Singed Hare, The Wet Boot, The Second Helping. If you don’t like it, pull another one out of the hat. There are 30.</p><section class="soon"><h2>Still being built</h2><ul><li>Walls, floors, a fireplace and music for the big houses.</li><li>A great cauldron and a spit that feed several guests at once.</li><li>Setting your prices yourself.</li></ul></section><p class="meta">Last checked: December 24, 7:47 PM, against tonight’s version while it was still being put together.</p><nav class="on" aria-label="Go on"><a class="go" href="../learning/"><small>Next page</small><b><span class="num">8</span>Learning</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a><a class="all" href="../">All pages</a></nav></article></main></body></html>

@@ -16,7 +16,7 @@ button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;s
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:20px;padding:6px var(--side) 0;max-width:1500px;margin:0 auto}
 .home{display:inline-flex;align-items:baseline;gap:8px;min-height:44px;padding-top:10px;font:23px/1.05 Print,Read,Georgia,serif;color:var(--ink);text-decoration:none;white-space:nowrap}
 .home small{font:16px/1 Read,Georgia,serif;color:var(--soft)}
-.top nav{display:flex;column-gap:18px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--side));padding:0 var(--side)}.top nav::-webkit-scrollbar{display:none}
+.top nav{display:flex;column-gap:14px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--side));padding:0 var(--side)}.top nav::-webkit-scrollbar{display:none}
 .top nav a{display:inline-flex;flex:none;font-size:17px;align-items:center;min-height:44px;color:var(--soft);text-decoration:none;white-space:nowrap}
 .top nav a[aria-current]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--red)}
 main{max-width:1500px;margin:0 auto;padding:0 var(--side)}
@@ -85,8 +85,42 @@ dl{margin:14px 0 0;display:grid;gap:12px}dt{color:var(--soft);font-size:17px}dd{
 .map b{position:absolute;transform:translate(-50%,-50%);font:400 17px/1 Print,Read,Georgia,serif;color:#2a1c12;background:#fbf4e4e0;padding:3px 7px 4px;border-radius:5px;white-space:nowrap}.map .us{background:#96331f;color:#fffaf0;font-size:20px;padding:5px 9px 6px}
 @media(min-width:640px){.map{margin-inline:0;border-radius:6px;max-width:900px}.map b{font-size:21px}.map .us{font-size:25px}}
 @media(min-width:640px) and (max-height:520px){.map{max-width:none}}
+
+/* How it works: the list of its pages, and one page */
+.toc{display:grid;margin-top:14px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:34px minmax(0,1fr);align-content:start;padding:14px 0 16px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.row>*{grid-column:2}.row .num{grid-column:1;grid-row:1;font-size:25px;line-height:1.1}.row b{font:400 26px/1.1 Print,Read,Georgia,serif}.row span:not(.num){margin-top:5px;line-height:1.35}.row small{font-size:16px;color:var(--soft);margin-top:5px;line-height:1.3}.row .now{color:var(--red)}
+.off b,.off .num{color:var(--soft)}
+.leaf article{max-width:36em}.leaf .side{display:none}
+.leaf p{margin:14px 0 0}.leaf .line{margin-top:10px}.leaf .meta{margin-top:8px}.leaf h3{font-size:24px;margin-top:26px}
+.changed{padding:9px 0 9px 13px;border-left:3px solid var(--red);line-height:1.35}.changed b{font-weight:400;color:var(--red)}
+.leaf p b,.leaf li b,.leaf td b{font-family:Print,Read,Georgia,serif;font-weight:400;font-size:1.09em}.leaf .changed b{font:inherit}.leaf em{font-style:normal;color:var(--red)}
+.leaf p a,.leaf li a,.leaf td a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px;padding:13px 3px;margin:0 -3px}
+figure{margin:18px calc(-1*var(--side)) 0}figure img{display:block;width:100%;height:auto}.leaf figcaption{line-height:1.3}
+.draw{margin-top:14px;padding:0 3px}.draw svg{display:block;width:100%;height:auto;margin:0 auto}
+table{width:100%;border-collapse:collapse;margin:16px 0 0;line-height:1.3;font-variant-numeric:lining-nums tabular-nums}
+th{font-weight:400;font-size:16px;color:var(--soft);text-align:left;vertical-align:bottom}td{vertical-align:top}
+td,th{padding:8px 12px 8px 0;border-bottom:1px solid var(--line)}td:last-child,th:last-child{padding-right:0}
+.n{text-align:right}td.n,.s{white-space:nowrap}td.d{color:var(--red);font-size:19px;padding-right:14px}
+.leaf ul,.leaf ol{margin:12px 0 0;padding:0 0 0 20px}.leaf li{margin:0 0 9px;padding-left:3px}.leaf li::marker{color:var(--red)}
+blockquote{margin:18px 0 0;padding:0 0 0 .62em}blockquote p{font:23px/1.22 Print,Read,Georgia,serif;text-indent:-.42em}.leaf blockquote p{margin:0 0 10px}blockquote+blockquote{margin-top:12px}
+.soon{margin-top:40px;padding:16px 16px 9px;border:1.5px dashed var(--line);border-radius:10px}.read .soon h2{margin:0;font-size:27px}
+.on{margin-top:26px;border-top:1px solid var(--line)}
+.go{display:grid;grid-template-columns:minmax(0,1fr) 26px;align-items:center;padding:12px 0 14px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.go small{font-size:16px;color:var(--soft)}.go b{grid-column:1;font:400 27px/1.1 Print,Read,Georgia,serif}.go .num{font-size:1em;margin-right:.35em}.go svg{grid-column:2;grid-row:1/3;width:26px;height:26px;fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.all{display:inline-flex;align-items:center;min-height:48px;color:var(--soft)}
+@media(min-width:640px){.toc{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:34px}figure{margin-inline:0}figure img{border-radius:6px}.leaf figcaption{padding-inline:0}.leaf .draw{float:right;width:min(420px,50%);margin:6px 0 14px 30px;padding:0}.leaf article{max-width:46em}.leaf .line,.leaf article>p{max-width:36em}.t,.soon,blockquote,.leaf ul{display:flow-root}.leaf .on,.long,.clear{clear:both}}
+@media(min-width:1000px){.leaf{display:grid;grid-template-columns:230px minmax(0,46em);column-gap:64px;align-items:start}.leaf .side{display:grid;position:sticky;top:10px;margin-top:14px;border-top:1px solid var(--line)}
+.side a{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--soft);text-decoration:none;border-bottom:1px solid var(--line)}.side a[aria-current]{color:var(--ink)}.side .num{font-size:20px;min-width:22px}}
+
+/* Versions of the game */
+.lead{display:grid;gap:14px;justify-items:start}
+.act{margin:14px 0 0!important}.play{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:23px;border:2px solid var(--yes);color:var(--yes);text-decoration:none}.play.big{background:var(--yes);color:var(--on);font-size:20px;min-height:52px;border-radius:26px}
+.ver{padding:26px 0 24px;border-bottom:1px solid var(--line)}.ver h2{margin:0!important}.ver .line{font-size:21px;margin-top:9px}.ver .meta{margin-top:6px}.ver ul{margin:12px 0 0;padding:0 0 0 20px;max-width:36em}.ver li{margin:0 0 8px;padding-left:3px}.ver li::marker{color:var(--red)}
+@media(max-width:380px){.top nav{column-gap:11px}.top nav a{font-size:16px}}
+@media(min-width:640px){.top nav{column-gap:20px}.lead{grid-template-columns:minmax(0,34em) auto;align-items:center;justify-content:space-between;gap:30px}.ver{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);column-gap:40px}.ver .tell{display:contents}.ver .tell>*{grid-column:1}.ver .tell>ul{grid-column:2;grid-row:1/9;margin-top:4px}.ver .act{align-self:start}}
 </style></head><body>
-<header class="top"><a class="home" href="../">Feed the Village<small>the workshop</small></a><nav aria-label="Pages"><a href="../">Concepts</a><a href="../drake/">The Drake</a><a href="../town/" aria-current=page>The Town</a></nav></header>
+<header class="top"><a class="home" href="../">Feed the Village<small>the workshop</small></a><nav aria-label="Pages"><a href="../">Concepts</a><a href="../drake/">Drake</a><a href="../town/" aria-current=page>Town</a><a href="../how/">How it works</a><a href="../versions/">Versions</a></nav></header>
 <main class="read"><h1>The Town</h1><p class="meta">December 24, 7:42 PM. <b>Being made.</b></p><p class=line>Our stall stands at the back end of a huge town, right next to the woods. Everybody comes in through the great gate and walks down the high street, past us and out among the trees. Soldiers march through in rows.</p><div class="map" id="map"><img src="../town/map-m.webp?98178066" srcset="../town/map-m.webp?98178066 840w, ../town/map.webp?98178066 1600w" sizes="(min-width:640px) 58vw, 100vw" width="1600" height="1610" alt="The town from above: the great gate on the left, the high street, our stall on the right beside the woods" decoding="async"><canvas aria-hidden="true"></canvas>
 <b style="left:23%;top:6.6%">The keep</b><b style="left:12%;top:51.6%">Great gate</b><b style="left:39%;top:46%">Market</b><b style="left:43%;top:64.6%">High street</b><b class="us" style="left:75%;top:51.6%">Our stall</b><b style="left:88%;top:62%">Back gate</b><b style="left:81%;top:84%">The woods</b><b style="left:90%;top:44.4%">River</b></div>
 <p>You see it from above here, turned the way you see it in the game. Inside the dashed line you can walk around. Red are the soldiers, blue and brown everybody else: traders, pilgrims, people with an empty stomach.</p></main><script>// People on the map: they walk from the great gate down the high street, past the stall and out into the woods. Soldiers in rows.

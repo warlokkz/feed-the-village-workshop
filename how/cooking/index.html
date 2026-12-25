@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f5ecda" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#211a14" media="(prefers-color-scheme: dark)">
+<title>Feed the Village: Cooking</title><link rel="icon" href="../../icon.png"><link rel="apple-touch-icon" href="../../icon.png">
+<style>@font-face{font-family:Print;src:url(../../fonts/BookPrint.ttf);font-display:swap;unicode-range:U+0-2F,U+3A-FFFF}@font-face{font-family:Read;src:url(../../fonts/BookRead.ttf);font-display:swap}:root{color-scheme:light dark;--paper:#f5ecda;--ink:#2a2019;--soft:#655444;--line:#d9c9ac;--yes:#2b7341;--maybe:#8c5806;--no:#a33a28;--on:#fffaf0;--red:#96331f}
+@media(prefers-color-scheme:dark){:root{--paper:#211a14;--ink:#f1e6d2;--soft:#c5b39a;--line:#4a3c2f;--yes:#6cbd84;--maybe:#e0a742;--no:#e88a74;--on:#1a130d;--red:#e59a7d}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.45 Read,Georgia,serif;overflow-x:clip;--side:max(16px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:Print,Read,Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+[hidden]{display:none!important}
+button,select{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button{background:none;border:0;padding:0}
+button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible,.chip:focus-within{outline:3px solid var(--maybe);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:20px;padding:6px var(--side) 0;max-width:1500px;margin:0 auto}
+.home{display:inline-flex;align-items:baseline;gap:8px;min-height:44px;padding-top:10px;font:23px/1.05 Print,Read,Georgia,serif;color:var(--ink);text-decoration:none;white-space:nowrap}
+.home small{font:16px/1 Read,Georgia,serif;color:var(--soft)}
+.top nav{display:flex;column-gap:14px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--side));padding:0 var(--side)}.top nav::-webkit-scrollbar{display:none}
+.top nav a{display:inline-flex;flex:none;font-size:17px;align-items:center;min-height:44px;color:var(--soft);text-decoration:none;white-space:nowrap}
+.top nav a[aria-current]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--red)}
+main{max-width:1500px;margin:0 auto;padding:0 var(--side)}
+h1{font-size:clamp(36px,7vw,54px);margin-top:6px}
+
+.filters{display:flex;gap:4px;font-size:17px;margin:10px calc(-1*var(--side)) 0;padding:3px var(--side);overflow-x:auto;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}
+.chip{position:relative;display:inline-flex;align-items:center;flex:none;min-height:44px;padding:0 9px 0 11px;border:1.5px solid var(--line);border-radius:22px;white-space:nowrap}
+label.chip::after{content:"";width:7px;height:7px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 2px 0 7px}
+.chip select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:17px;color:#2a2019;background:#fffaf0}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}label.chip.on::after{border-color:var(--paper)}
+#sort span{display:none}#sort{gap:8px}#sort svg{transition:transform .2s}#sort.up svg{transform:scaleY(-1)}
+.mine{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 14px;margin-top:8px;color:var(--soft)}
+.copy{min-height:44px;padding:0 18px;border-radius:22px;background:var(--yes);color:var(--on)}
+
+#grid h2{font-size:27px;margin:22px 0 10px}#grid h2 small{font:16px/1.3 Read,Georgia,serif;color:var(--soft);margin-left:10px;white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+.card{display:block;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.card img,.card .none{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:5px;background:#f5ecda}
+.none{display:grid!important;place-items:center;border:1.5px dashed var(--line);background:none!important;color:var(--soft);font:26px/1 Print,Read,Georgia,serif}
+.card p{display:flex;align-items:baseline;justify-content:space-between;margin:5px 0 0;line-height:1.1}
+.num{font:22px/1 Print,Read,Georgia,serif;color:var(--red)}
+.card b{display:block;font:400 21px/1.08 Print,Read,Georgia,serif;margin-top:1px;overflow-wrap:break-word}
+.said{font-size:16px}.said.y{color:var(--yes)}.said.m{color:var(--maybe)}.said.n{color:var(--no)}
+.tag{display:block;font-size:16px;line-height:1.2;color:var(--soft);margin-top:2px}.tag.now{color:var(--red)}
+.empty{padding:40px 0;color:var(--soft)}
+#end{padding:44px 0 calc(30px + env(safe-area-inset-bottom,0px));max-width:760px}#end p{margin:6px 0 0;color:var(--soft)}
+textarea{width:100%;min-height:104px;margin-top:12px;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:transparent;color:inherit;font:inherit}
+
+#one{touch-action:pan-y;overflow-x:clip}
+.walk{display:flex;align-items:center;gap:4px;margin:0 -8px 2px}.walk button{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:44px;min-height:44px}
+#back{padding-right:10px}#where{flex:1;text-align:right;color:var(--soft);padding-right:6px}.walk button:disabled{opacity:.25}
+.pic{margin:0 calc(-1*var(--side))}
+.pic img{display:block;width:100%;height:auto;background:#f5ecda center/cover no-repeat}
+.pic .none{aspect-ratio:4/3;margin:0 var(--side);font-size:34px;border-radius:6px}
+#art{padding-bottom:18px}
+#art h1{font-size:clamp(33px,8.6vw,46px);margin-top:12px}#art h1 .num{font-size:1em;margin-right:.28em}
+.meta{margin:5px 0 0;color:var(--soft);font-size:17px}.meta b{font-weight:400;color:var(--red)}
+.line{font-size:21px;line-height:1.35;margin:10px 0 0}
+dl{margin:14px 0 0;display:grid;gap:12px}dt{color:var(--soft);font-size:17px}dd{margin:1px 0 0}dd a{color:inherit;overflow-wrap:anywhere;display:inline-block;padding:9px 0}
+.ask{position:sticky;bottom:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px 0 calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--paper) 10px)}
+.ask button{min-height:52px;border-radius:26px;border:2px solid var(--c);color:var(--c);font-size:19px;background:var(--paper)}
+.ask .y{--c:var(--yes)}.ask .m{--c:var(--maybe)}.ask .n{--c:var(--no)}
+.ask button[aria-pressed=true]{background:var(--c);color:var(--on)}
+.in-r{animation:inr .22s ease-out}.in-l{animation:inl .22s ease-out}@keyframes inr{from{transform:translateX(60px);opacity:0}}@keyframes inl{from{transform:translateX(-60px);opacity:0}}
+
+@media(min-width:640px){.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 16px}#sort span{display:inline}.filters{gap:8px;font-size:18px}.chip{padding:0 15px}}
+@media(min-width:1000px){.cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 20px}}
+@media(min-width:1360px){.cards{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:640px) and (max-height:520px){h1{font-size:32px;margin-top:0}.top{padding-top:0}#list h1{display:none}.read h1{font-size:36px;margin-top:10px}.read h2{font-size:29px;margin-top:30px}}
+@media(min-width:640px){
+#one{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(300px,1fr);grid-template-rows:auto 1fr auto;column-gap:24px;align-items:start}
+.pic{grid-row:1/4;margin:0;position:sticky;top:8px}.pic img{border-radius:6px;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);width:auto;max-width:100%;margin:0 auto}.pic .none{margin:0}
+.walk,#art,.ask{grid-column:2}#art h1{font-size:clamp(30px,3.6vw,46px);margin-top:4px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.new{display:flex;flex-wrap:wrap;align-items:center;column-gap:16px;margin:4px 0 0;color:var(--soft)}.new a{display:inline-flex;align-items:center;min-height:44px;color:var(--red)}
+.read{padding-bottom:20px}.read>p{max-width:36em;margin:10px 0 0}.read h2{font-size:clamp(29px,3.4vw,38px);margin:40px 0 0}.read>.line{margin-top:10px}
+.read .pic{position:static}.item{padding:22px 0 26px;border-bottom:1px solid var(--line)}.item .pic img,.more img{display:block;width:100%;height:auto}.more{margin:14px calc(-1*var(--side)) 0}
+.item h3{font-size:clamp(29px,7.4vw,38px);margin-top:12px}.item h3 .num{font-size:1em;margin-right:.28em}.item p{margin:8px 0 0}.item em{color:var(--red);font-style:normal}
+.item .ask{position:static;padding:16px 0 0;background:none}
+.shots{display:grid;gap:18px;margin:16px calc(-1*var(--side)) 0}.shots figure{margin:0}.shots img{display:block;width:100%;height:auto}figcaption{padding:5px var(--side) 0;color:var(--soft);font-size:17px}
+@media(min-width:640px){.item{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);column-gap:26px;align-content:start}.item .pic{grid-column:1;grid-row:1/3;margin:0}.item .tell{grid-column:2;grid-row:1}.item h3{margin-top:0;font-size:clamp(28px,3.4vw,40px)}.item .ask{grid-column:2;grid-row:2;align-self:start}.more{grid-column:1;margin:16px 0 0}.item .pic img,.more img,.shots img{border-radius:6px}
+.shots{grid-template-columns:repeat(2,minmax(0,1fr));margin-inline:0}.shots figcaption{padding-inline:0}}
+@media(min-width:1000px){.shots:has(figure:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}}
+.map{position:relative;margin:16px calc(-1*var(--side)) 0;overflow:hidden}.map img{display:block;width:100%;height:auto}.map canvas{position:absolute;inset:0;width:100%;height:100%}
+.map b{position:absolute;transform:translate(-50%,-50%);font:400 17px/1 Print,Read,Georgia,serif;color:#2a1c12;background:#fbf4e4e0;padding:3px 7px 4px;border-radius:5px;white-space:nowrap}.map .us{background:#96331f;color:#fffaf0;font-size:20px;padding:5px 9px 6px}
+@media(min-width:640px){.map{margin-inline:0;border-radius:6px;max-width:900px}.map b{font-size:21px}.map .us{font-size:25px}}
+@media(min-width:640px) and (max-height:520px){.map{max-width:none}}
+
+/* How it works: the list of its pages, and one page */
+.toc{display:grid;margin-top:14px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:34px minmax(0,1fr);align-content:start;padding:14px 0 16px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.row>*{grid-column:2}.row .num{grid-column:1;grid-row:1;font-size:25px;line-height:1.1}.row b{font:400 26px/1.1 Print,Read,Georgia,serif}.row span:not(.num){margin-top:5px;line-height:1.35}.row small{font-size:16px;color:var(--soft);margin-top:5px;line-height:1.3}.row .now{color:var(--red)}
+.off b,.off .num{color:var(--soft)}
+.leaf article{max-width:36em}.leaf .side{display:none}
+.leaf p{margin:14px 0 0}.leaf .line{margin-top:10px}.leaf .meta{margin-top:8px}.leaf h3{font-size:24px;margin-top:26px}
+.changed{padding:9px 0 9px 13px;border-left:3px solid var(--red);line-height:1.35}.changed b{font-weight:400;color:var(--red)}
+.leaf p b,.leaf li b,.leaf td b{font-family:Print,Read,Georgia,serif;font-weight:400;font-size:1.09em}.leaf .changed b{font:inherit}.leaf em{font-style:normal;color:var(--red)}
+.leaf p a,.leaf li a,.leaf td a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px;padding:13px 3px;margin:0 -3px}
+figure{margin:18px calc(-1*var(--side)) 0}figure img{display:block;width:100%;height:auto}.leaf figcaption{line-height:1.3}
+.draw{margin-top:14px;padding:0 3px}.draw svg{display:block;width:100%;height:auto;margin:0 auto}
+table{width:100%;border-collapse:collapse;margin:16px 0 0;line-height:1.3;font-variant-numeric:lining-nums tabular-nums}
+th{font-weight:400;font-size:16px;color:var(--soft);text-align:left;vertical-align:bottom}td{vertical-align:top}
+td,th{padding:8px 12px 8px 0;border-bottom:1px solid var(--line)}td:last-child,th:last-child{padding-right:0}
+.n{text-align:right}td.n,.s{white-space:nowrap}td.d{color:var(--red);font-size:19px;padding-right:14px}
+.leaf ul,.leaf ol{margin:12px 0 0;padding:0 0 0 20px}.leaf li{margin:0 0 9px;padding-left:3px}.leaf li::marker{color:var(--red)}
+blockquote{margin:18px 0 0;padding:0 0 0 .62em}blockquote p{font:23px/1.22 Print,Read,Georgia,serif;text-indent:-.42em}.leaf blockquote p{margin:0 0 10px}blockquote+blockquote{margin-top:12px}
+.soon{margin-top:40px;padding:16px 16px 9px;border:1.5px dashed var(--line);border-radius:10px}.read .soon h2{margin:0;font-size:27px}
+.on{margin-top:26px;border-top:1px solid var(--line)}
+.go{display:grid;grid-template-columns:minmax(0,1fr) 26px;align-items:center;padding:12px 0 14px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.go small{font-size:16px;color:var(--soft)}.go b{grid-column:1;font:400 27px/1.1 Print,Read,Georgia,serif}.go .num{font-size:1em;margin-right:.35em}.go svg{grid-column:2;grid-row:1/3;width:26px;height:26px;fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.all{display:inline-flex;align-items:center;min-height:48px;color:var(--soft)}
+@media(min-width:640px){.toc{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:34px}figure{margin-inline:0}figure img{border-radius:6px}.leaf figcaption{padding-inline:0}.leaf .draw{float:right;width:min(420px,50%);margin:6px 0 14px 30px;padding:0}.leaf article{max-width:46em}.leaf .line,.leaf article>p{max-width:36em}.t,.soon,blockquote,.leaf ul{display:flow-root}.leaf .on,.long,.clear{clear:both}}
+@media(min-width:1000px){.leaf{display:grid;grid-template-columns:230px minmax(0,46em);column-gap:64px;align-items:start}.leaf .side{display:grid;position:sticky;top:10px;margin-top:14px;border-top:1px solid var(--line)}
+.side a{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--soft);text-decoration:none;border-bottom:1px solid var(--line)}.side a[aria-current]{color:var(--ink)}.side .num{font-size:20px;min-width:22px}}
+
+/* Versions of the game */
+.lead{display:grid;gap:14px;justify-items:start}
+.act{margin:14px 0 0!important}.play{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:23px;border:2px solid var(--yes);color:var(--yes);text-decoration:none}.play.big{background:var(--yes);color:var(--on);font-size:20px;min-height:52px;border-radius:26px}
+.ver{padding:26px 0 24px;border-bottom:1px solid var(--line)}.ver h2{margin:0!important}.ver .line{font-size:21px;margin-top:9px}.ver .meta{margin-top:6px}.ver ul{margin:12px 0 0;padding:0 0 0 20px;max-width:36em}.ver li{margin:0 0 8px;padding-left:3px}.ver li::marker{color:var(--red)}
+@media(max-width:380px){.top nav{column-gap:11px}.top nav a{font-size:16px}}
+@media(min-width:640px){.top nav{column-gap:20px}.lead{grid-template-columns:minmax(0,34em) auto;align-items:center;justify-content:space-between;gap:30px}.ver{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);column-gap:40px}.ver .tell{display:contents}.ver .tell>*{grid-column:1}.ver .tell>ul{grid-column:2;grid-row:1/9;margin-top:4px}.ver .act{align-self:start}}
+</style></head><body>
+<header class="top"><a class="home" href="../../">Feed the Village<small>the workshop</small></a><nav aria-label="Pages"><a href="../../">Concepts</a><a href="../../drake/">Drake</a><a href="../../town/">Town</a><a href="../../how/" aria-current=page>How it works</a><a href="../../versions/">Versions</a></nav></header>
+<main class="read leaf"><nav class="side" aria-label="All pages"><a href="../a-day/"><span class="num">1</span>A day in the game</a><a href="../hunting/"><span class="num">2</span>Hunting</a><a href="../bringing-home/"><span class="num">3</span>Bringing it home</a><a href="../carving/"><span class="num">4</span>Carving</a><a href="../cooking/" aria-current=page><span class="num">5</span>Cooking</a><a href="../guests/"><span class="num">6</span>The guests</a><a href="../restaurant/"><span class="num">7</span>The restaurant</a><a href="../learning/"><span class="num">8</span>Learning</a><a href="../together/"><span class="num">9</span>Playing together</a><a href="../land/"><span class="num">10</span>The village and the wide land</a><a href="../looks/"><span class="num">11</span>How it looks and sounds</a><a href="../how-its-built/"><span class="num">12</span>How it’s built and gets to your phone</a></nav><article><h1>Cooking</h1><p class="line">What you hunt decides the magic, what you add decides the flavor, and how you cook it decides the texture.</p><p class="meta">Page 5, checked December 24, 7:43 PM</p><figure><img src="../../how/pictures/05-pan-m.webp?98178651" srcset="../../how/pictures/05-pan-m.webp?98178651 840w, ../../how/pictures/05-pan.webp?98178651 1100w" sizes="(min-width:640px) 58vw, 100vw" width="1100" height="507" alt="Two pieces of meat in the pan. The card says: flip it" decoding="async"><figcaption>Two pieces of meat in the pan. The card says: flip it</figcaption></figure><h2>Once by hand, then quickly</h2><p>A new dish you cook slowly and close up: you slice it, flip it, stir it, lay it on the plate. Nothing runs away. The card in the corner always says what’s next. Then the dish is in your book, and in the evening your hands do it the quick way:</p><div class="t"><table><thead><tr><th class=s colspan=2>In the evening</th></tr></thead><tbody><tr><td class=s>Cut</td><td class=s>1½ seconds</td></tr><tr><td class=s>Grind</td><td class=s>1½ seconds</td></tr><tr><td class=s>Fry</td><td>4 seconds, flip, 4 seconds</td></tr><tr><td class=s>Boil</td><td>8 seconds, then it stays good for 15</td></tr><tr><td class=s>Plate</td><td>under 1 second, then it stays warm for 20</td></tr></tbody></table></div><p>Once a side is golden you have 3 seconds. After that it’s too dark, and 3 seconds later it’s burnt. On the first five days the fire is too low to burn anything.</p><h2>Magic</h2><p>Every animal has some in it, and so do a few plants. There are three pairs, and in each pair one cancels the other.</p><figure class="draw"><svg xmlns="http://www.w3.org/2000/svg" class="d05" viewBox="0 0 360 330" role="img" aria-labelledby="d05-t">
+<title id="d05-t">Three pairs of magic that cancel each other: hot and cold, strong and energy, hidden and glowing, each with the animals and plants it comes from</title>
+<style>
+svg.d05{--i:var(--ink,#2a2019);--s:var(--soft,#655444);--l:var(--line,#d9c9ac);--p:var(--paper,#f5ecda);--r:var(--red,#96331f);max-width:640px}
+@media(prefers-color-scheme:dark){svg.d05{--i:var(--ink,#f1e6d2);--s:var(--soft,#c5b39a);--l:var(--line,#4a3c2f);--p:var(--paper,#211a14);--r:var(--red,#e59a7d)}}
+.d05 text{font-family:Read,Georgia,serif;font-variant-numeric:lining-nums;fill:var(--s);stroke:none}
+.d05 .n{font-family:Print,Georgia,serif;fill:var(--i)}
+.d05 .k{fill:none;stroke:var(--i);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<path d="M36 46C110 59 250 59 324 46" fill="none" stroke="var(--l)" stroke-width="7" stroke-linecap="round"/>
+<path d="M166 48.5l8 7-8 7M194 48.5l-8 7 8 7" fill="none" stroke="var(--r)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="36" cy="46" r="19" fill="#ff6a2a" stroke="var(--i)" stroke-width="2"/><path d="M26 39a13 13 0 0 1 9-6" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
+<circle cx="324" cy="46" r="19" fill="#8fd8ff" stroke="var(--i)" stroke-width="2"/><path d="M314 39a13 13 0 0 1 9-6" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
+<text class="n" x="64" y="40" font-size="23">Hot</text><text class="n" x="296" y="40" font-size="23" text-anchor="end">Cold</text>
+<text x="17" y="88" font-size="15">fire hyena</text><text x="17" y="106" font-size="15">fire pepper</text><text x="343" y="88" font-size="15" text-anchor="end">scorpion</text><text x="343" y="106" font-size="15" text-anchor="end">lemon reed</text>
+<path d="M36 154C110 167 250 167 324 154" fill="none" stroke="var(--l)" stroke-width="7" stroke-linecap="round"/>
+<path d="M166 156.5l8 7-8 7M194 156.5l-8 7 8 7" fill="none" stroke="var(--r)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="36" cy="154" r="19" fill="#b79a6a" stroke="var(--i)" stroke-width="2"/><path d="M26 147a13 13 0 0 1 9-6" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
+<circle cx="324" cy="154" r="19" fill="#ffe14a" stroke="var(--i)" stroke-width="2"/><path d="M314 147a13 13 0 0 1 9-6" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
+<text class="n" x="64" y="148" font-size="23">Strong</text><text class="n" x="296" y="148" font-size="23" text-anchor="end">Energy</text>
+<text x="17" y="196" font-size="15">bull</text><text x="343" y="196" font-size="15" text-anchor="end">hare, storm hyena</text><text x="343" y="214" font-size="15" text-anchor="end">storm honey</text>
+<path d="M36 262C110 275 250 275 324 262" fill="none" stroke="var(--l)" stroke-width="7" stroke-linecap="round"/>
+<path d="M166 264.5l8 7-8 7M194 264.5l-8 7 8 7" fill="none" stroke="var(--r)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="36" cy="262" r="19" fill="#6b4ba8" stroke="var(--i)" stroke-width="2"/><path d="M26 255a13 13 0 0 1 9-6" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
+<circle cx="324" cy="262" r="19" fill="#fff3c4" stroke="var(--i)" stroke-width="2"/><path d="M314 255a13 13 0 0 1 9-6" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
+<text class="n" x="64" y="256" font-size="23">Hidden</text><text class="n" x="296" y="256" font-size="23" text-anchor="end">Glowing</text>
+<text x="17" y="304" font-size="15">deer, shadow hyena</text><text x="17" y="322" font-size="15">shadow truffle</text><text x="343" y="304" font-size="15" text-anchor="end">the glowing stag</text><text x="343" y="322" font-size="15" text-anchor="end">sun herb, honey</text>
+</svg></figure><p>One to three beads on the card say how strong it is: a bit hot, really hot, as hot as it gets. While you cook you see it wake up: a bead jumps out of the food, flies over and lands on the card. A perfect cut adds to it. The rare pieces have most of it: a hyena’s fire bulb, a shadow hyena’s eye, the marrow in a bull’s horn.</p><p>Everything has one place where it gives all its magic. Anywhere else it gives half.</p><div class="t"><table><thead><tr><th class=s></th><th class=s>Best</th></tr></thead><tbody><tr><td class=s>Lean meat</td><td class=s>cut it</td></tr><tr><td>Fat pieces, ribs with skin</td><td class=s>fry them</td></tr><tr><td>Bones, marrow, horn</td><td class=s>boil them</td></tr><tr><td>Bulbs, seeds, roots</td><td class=s>grind them</td></tr><tr><td>Herbs, honey, mushrooms</td><td>lay them on top at the end</td></tr></tbody></table></div><p>Plants alone never get further than “a bit”. Whoever wants more has to hunt. Only glowing grows in the meadow.</p><h2>Flavor</h2><p>There are six, each with a meter of five marks. They come one after the other, so that nobody has to learn them all at once.</p><div class="t"><table><thead><tr><th class=s></th><th class=s>Good</th><th class=s>Too much</th><th class=n>From day</th></tr></thead><tbody><tr><td class=s>Savory</td><td class=s>2 to 5</td><td class=s>never</td><td class=n>1</td></tr><tr><td class=s>Salty</td><td class=s>1 to 3½</td><td class=s>above</td><td class=n>2</td></tr><tr><td class=s>Rich</td><td class=s>up to 2½</td><td class=s>above</td><td class=n>4</td></tr><tr><td class=s>Sour</td><td class=s>up to 2½</td><td class=s>above</td><td class=n>10</td></tr><tr><td class=s>Spicy</td><td class=s>up to 2½</td><td class=s>above</td><td class=n>15</td></tr><tr><td class=s>Sweet</td><td class=s>up to 2½</td><td class=s>above</td><td class=n>16</td></tr></tbody></table></div><p>Rich and sweet hold back sour and spicy, and the other way round. With something from the other side in the dish, a flavor may go up to 5. A salt root gives 1½ marks of salty, and 3 if you grind it first. Both are fine. Two ground ones are too much.</p><h2>Texture</h2><div class="t"><table><thead><tr><th class=s></th><th class=s>How</th><th class=n>From day</th></tr></thead><tbody><tr><td class=s>Soupy</td><td>out of the pot</td><td class=n>4</td></tr><tr><td class=s>Crunchy</td><td>fried golden</td><td class=n>6</td></tr><tr><td class=s>Chewy</td><td>smoked, then sliced</td><td class=n>9</td></tr><tr><td class=s>Big</td><td>ribs, thick pieces, an old animal</td><td class=n>12</td></tr><tr><td class=s>Tender</td><td>sliced thin, or a young animal</td><td class=n>14</td></tr></tbody></table></div><h2>Stars</h2><p>A dish gets one to three stars: the average of how good the piece was, the knife work, the fire, the plate, the taste and how it feels in your mouth. Freshly ground spice can lift it, and never pulls it down.</p><p>Three stars are for something you can be proud of: it tastes right, it really crunches or it’s a real soup, and at most one thing your hands did was less than perfect. In the evening a side that’s too dark or too pale costs a star, and so does a plate that got cold.</p><div class="t"><table><thead><tr><th class=s colspan=2>When it goes wrong</th></tr></thead><tbody><tr><td>One side black, or raw in the middle</td><td>two stars at most</td></tr><tr><td>Both sides black, or raw all over</td><td>nobody can eat it</td></tr><tr><td>Lay too long in the chest</td><td>a star less, but fine in the pot</td></tr></tbody></table></div><p>You always hear what it was, in one sentence:</p><blockquote><p>“One side is burnt. Turn it sooner.”</p></blockquote><blockquote><p>“Pretty heavy. Something sour would help.”</p></blockquote><h2>Hang it in the smoke</h2><p>From day 8 on the carpenter has a smokehouse. You hang a piece on a hook, go hunting, and take it down when it’s dark and shiny: after 3 minutes for something small, 5 for a leg or a tail, 8 for big ribs. It never goes bad, it keeps all its magic, the smoke makes it a bit hot, and in the evening it needs no fire. Take it down too early and nothing has happened to it. Far too late, and it’s hard as a boot: only the pot can save it.</p><h2>Six dishes only a drake gives</h2><p>Drake Tail on Its Own Scales, Drake Scale Crisps, The Whole Rack, Storm Broth, Heart on Hot Stones, Eye of the Storm. They stand in your book in pencil until somebody has cooked them.</p><blockquote><p>“Put the marrow and the eye in one pot. It looks back at you. That’s normal.”</p></blockquote><section class="soon"><h2>Still being built</h2><ul><li>Baking: measuring flour, kneading, spices, pies with something in them, bread. The clay oven is bought from the carpenter for now and closes a piece of meat in clay.</li><li>A trough of salt next to the smoke.</li><li>The big finish for the drake: work for four people at once, and a table as long as the square.</li></ul></section><p class="meta">Last checked: December 24, 7:43 PM, against tonight’s version while it was still being put together.</p><nav class="on" aria-label="Go on"><a class="go" href="../guests/"><small>Next page</small><b><span class="num">6</span>The guests</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a><a class="all" href="../">All pages</a></nav></article></main></body></html>
