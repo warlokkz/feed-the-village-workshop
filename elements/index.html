@@ -122,7 +122,7 @@ function showCase(){
  <div class="content" aria-live="polite"><h2>${title}</h2><p>${text}</p>
  <button id="reverse" class="primary" onclick="reverse()">⇄ &nbsp; Reverse the order</button>
  <div class="effect"><small>What the guest feels</small><div class="tags">${magicResult(a[0],b[0])}</div><p>${c[0][0]==='RibBones'?'Hare ribs make the broth. ':''}Base powers shown before grade and technique bonuses.</p></div>
- <p class="tip">${action}</p>${test===0&&!flip?`<button class="under" onclick="reheat=!reheat;showCase()">${reheat?'Undo reheating':'Try reheating the jelly'}</button>`:''}</div></div>
+ <p class="tip">${action}</p>${visual==='gel'?'<button class="primary" onclick="shape=0;plate();selectTab(3)">Slice the jelly</button>':''}${test===0&&!flip?`<button class="under" onclick="reheat=!reheat;showCase()">${reheat?'Undo reheating':'Try reheating the jelly'}</button>`:''}</div></div>
  <h3 class="sectiontitle">Try another pairing</h3><div class="choices">${trials.map((_,i)=>tile(i)).join('')}</div>
  <div class="note"><strong>What would change?</strong> Today the kitchen decides which ingredients go into each step. The proposal lets you hold one back. Before the last drop, the spoon shows the next shape and your guest’s effect. You can still change the order.</div>
  <details><summary>How would a recipe remember this?</summary><p>Record the last addition and finish beside the familiar recipe. A soup and a slice of jelly get different pictures. Repeating the recipe follows your chosen order. Old recipes keep their original finish.</p></details>`;
@@ -143,15 +143,17 @@ const starters=['Frozen tail','Pepper oil','Hare broth','Bull stock','Herb glaze
 const mains=['CrawlerTail','ThunderPepper','RibBones','RibSlab','SunHerb','InkCap'],finish=['CrawlerTail','ThunderPepper','Fulgurite','HornMarrow','SunHerb','InkCap'];
 let mode=0,row=0,col=0;
 function changeGrid(m){mode=m;row=m?2:0;col=0;matrix()}
+function brothAt(r,c){return mode&&r===0&&c===2}
+function finishing(r,c){return brothAt(r,c)?'Hot hare broth':add[c]}
 function matrix(){
  const names=mode?starters:base,table=mode?pairLabels:states,word=table[row][col],t=mode?elem[row]:names[row];
- const line=mode?'<div class="tags">'+magicResult(mains[row],row===0&&col===2?'RibBones':finish[col])+'</div><p>Base powers only. Each row is a prepared starter. The second ingredient goes in last.</p>':'<p>Shape depends on the current food. Guest effects depend on the ingredients.</p>';
+ const line=mode?'<div class="tags">'+magicResult(mains[row],brothAt(row,col)?'RibBones':finish[col])+'</div><p>Base powers only. Each row is a prepared starter. The second ingredient goes in last.</p>':'<p>Shape depends on the current food. Guest effects depend on the ingredients.</p>';
  byId('matrix').innerHTML=`<h2>The reaction matrix</h2><p class="body-note">Read across from the food you have. Tap a square to see what the last ingredient does.</p>
  <div class="tools"><button class="tool" aria-pressed="${!mode}" onclick="changeGrid(0)">By texture</button><button class="tool" aria-pressed="${!!mode}" onclick="changeGrid(1)">By first element</button></div>
  <table class="matrix" aria-label="Reaction to last ingredient"><thead><tr><th>First ↓</th>${elem.map((s,i)=>`<th scope="col">${seal(i)}${s}</th>`).join('')}</tr></thead>
- <tbody>${table.map((r,j)=>`<tr><th scope="row">${mode?elem[j]:names[j]}</th>${r.map((label,i)=>`<td><button aria-label="${names[j]} then ${add[i]} gives ${label}" aria-pressed="${row===j&&col===i}" style="background:${colors[i]}" onclick="row=${j};col=${i};matrix()">${label}</button></td>`).join('')}</tr>`).join('')}</tbody></table>
- <div class="flash" aria-live="polite"><div class="label">${t} · ${elem[col]} last</div><h3>${names[row]} + ${mode&&row===0&&col===2?'hot hare broth':add[col].toLowerCase()}</h3><p><b>${word}.</b> ${result[word]}</p>${line}</div>
- <h3 class="sectiontitle">Six ways to finish</h3><div class="choices">${powers.map((p,i)=>`<button aria-pressed="${i===col}" onclick="col=${i};matrix();byId('matrix').querySelector('.flash').scrollIntoView({block:'center'})">${pic(finish[i])}<div>${add[i]}<span>${elem[i]} ${p}.</span></div></button>`).join('')}</div>
+ <tbody>${table.map((r,j)=>`<tr><th scope="row">${mode?elem[j]:names[j]}</th>${r.map((label,i)=>`<td><button aria-label="${names[j]} then ${finishing(j,i)} gives ${label}" aria-pressed="${row===j&&col===i}" style="background:${colors[i]}" onclick="row=${j};col=${i};matrix()">${label}</button></td>`).join('')}</tr>`).join('')}</tbody></table>
+ <div class="flash" aria-live="polite"><div class="label">${t} · ${elem[col]} last</div><h3>${names[row]} + ${finishing(row,col).toLowerCase()}</h3><p><b>${word}.</b> ${result[word]}</p>${line}</div>
+ <h3 class="sectiontitle">Six ways to finish</h3><div class="choices">${powers.map((p,i)=>`<button aria-pressed="${i===col}" onclick="col=${i};matrix();byId('matrix').querySelector('.flash').scrollIntoView({block:'center'})">${pic(brothAt(row,i)?'soup':finish[i])}<div>${finishing(row,i)}<span>${brothAt(row,i)?'Heat melts the tail. Storm stays in the broth':elem[i]+' '+p}.</span></div></button>`).join('')}</div>
  <div class="note"><strong>Keep the rule small.</strong> The last prepared addition changes the texture once. Earlier ingredients still supply their powers. A plain broth supplies heat without adding Fire. A garnish changes the finish without starting another reaction.</div>
  <details><summary>What cancels out?</summary><p>Hot opposes Cold, Energy opposes Strong, and Glowing opposes Hidden. Each matching point cancels one opposing point. Two equal powers can leave no guest effect while making a very visible puff or melt.</p><p>Hare broth over a frozen tail is the simple exception to the Storm finish. Pouring hot liquid melts it first. Dropping in a crushed storm crystal adds a puff instead.</p></details>`;
 }
@@ -183,6 +185,7 @@ function plate(){
  byId('plate').innerHTML=`<h2>Slice the soup</h2><p class="body-note">A different texture unlocks a different gesture at the plate.</p>
  <div class="case"><div class="fig">${draw(type)}<small>Proposed serving shape · ${shape+1} / 6</small></div><div class="content" aria-live="polite"><small>${tool}</small><h2>${name}</h2><p>${gesture}</p><p class="tip">${score}</p></div></div>
  <div class="tools">${cuts.map((x,i)=>`<button class="tool" onclick="shape=${i};plate()" aria-pressed="${shape===i}">${x[1]}</button>`).join('')}</div>
+ <button class="under" onclick="selectTab(0)">Back to the pot</button>
  <div class="note"><strong>One bowl feeds the same number of guests.</strong> Slicing a serving into six cubes still gives one serving. The cook chooses the shape. A preview of the landing spot and a live presentation bar show whether it helps.</div>
  <details><summary>What happens if I miss?</summary><p>Start on the jelly to cut. A swipe from the rim still changes plates. A missed swipe leaves the jelly intact. If the guest asked for soup, return the round to the pot to melt it.</p></details>`;
 }
